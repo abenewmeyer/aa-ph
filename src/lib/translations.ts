@@ -51,7 +51,7 @@ export const translations: Translations = {
 
     // About Page
     about_title: 'About Alcoholics Anonymous',
-    about_intro: 'Alcoholics Anonymous is an international fellowship of men and women who have had a drinking problem. It is nonprofessional, self-supporting, multiracial, apolitical, and available almost everywhere. There are no age or education requirements. Membership is open to anyone who wants to do something about his or her drinking problem.',
+    about_intro: 'Alcoholics Anonymous is a fellowship of people who share their experience, strength and hope with each other that they may solve their common problem and help others to recover from alcoholism.',
     about_what_is_aa: 'What is A.A.?',
     about_what_is_aa_p1: 'The only requirement for membership is a desire to stop drinking. There are no dues or fees for A.A. membership; we are self-supporting through our own contributions.',
     about_what_is_aa_p2: 'A.A. is not allied with any sect, denomination, politics, organization or institution; does not wish to engage in any controversy, neither endorses nor opposes any causes. Our primary purpose is to stay sober and help other alcoholics to achieve sobriety.',
@@ -129,10 +129,10 @@ export const translations: Translations = {
 
     // About Page
     about_title: 'Tungkol sa Alcoholics Anonymous',
-    about_intro: 'Ang Alcoholics Anonymous ay isang internasyonal na samahan ng mga kalalakihan at kababaihan na nagkaroon ng problema sa pag-inom. Ito ay hindi propesyonal, sariling-suportado, multiracial, apolitikal, at magagamit halos kahit saan. Walang mga kinakailangan sa edad o edukasyon. Bukas ang pagiging miyembro sa sinumang nais gumawa ng isang bagay tungkol sa kanyang problema sa pag-inom.',
+    about_intro: 'Ang Alcoholics Anonymous ay isang samahan ng mga taong nagbabahagi ng kanilang karanasan, lakas, at pag-asa sa isa\'t isa upang malutas nila ang kanilang karaniwang problema at matulungan ang iba na gumaling mula sa alkoholismo.',
     about_what_is_aa: 'Ano ang A.A.?',
-    about_what_is_aa_p1: 'Ang tanging kinakailangan para sa pagiging miyembro ay isang pagnanais na huminto sa pag-inom. Walang mga bayarin o singil para sa pagiging miyembro ng A.A.; kami ay sariling-suportado sa pamamagitan ng aming sariling mga kontribusyon.',
-    about_what_is_aa_p2: 'Ang A.A. ay hindi kaalyado sa anumang sekta, denominasyon, pulitika, organisasyon o institusyon; hindi nais na makisali sa anumang kontrobersya, hindi nag-eendorso o tumututol sa anumang mga sanhi. Ang aming pangunahing layunin ay manatiling matino at tulungan ang ibang mga alkoholiko na makamit ang pagiging matino.',
+    about_what_is_aa_p1: 'Ang tanging kailangan para maging miyembro ay ang pagnanais na huminto sa pag-inom. Walang mga butaw o bayarin para sa pagiging miyembro ng A.A.; kami ay umaasa sa aming sariling mga kontribusyon.',
+    about_what_is_aa_p2: 'Ang A.A. ay hindi kaanib sa anumang sekta, denominasyon, pulitika, organisasyon o institusyon; hindi nais na makisali sa anumang kontrobersya, hindi nag-eendorso o sumasalungat sa anumang mga layunin. Ang aming pangunahing layunin ay manatiling matino at tulungan ang ibang mga alkoholiko na makamit ang katinoan.',
     about_principles_title: 'Aming Mga Gabay na Prinsipyo',
     about_p1_title: 'Pagkakaisa',
     about_p1_desc: 'Ang aming karaniwang kapakanan ay dapat mauna; ang personal na paggaling ay nakasalalay sa pagkakaisa ng A.A.',
@@ -207,15 +207,15 @@ export const translations: Translations = {
 
     // About Page
     about_title: 'Mahitungod sa Alcoholics Anonymous',
-    about_intro: 'Ang Alcoholics Anonymous usa ka internasyonal nga panag-uban sa mga lalaki ug babaye nga adunay problema sa pag-inom. Kini dili propesyonal, nagsuporta sa kaugalingon, multiracial, apolitikal, ug anaa halos bisan asa. Walay mga kinahanglanon sa edad o edukasyon. Ang pagkamiyembro bukas sa bisan kinsa nga gustong mobuhat og usa ka butang mahitungod sa iyang problema sa pag-inom.',
+    about_intro: 'Ang Alcoholics Anonymous usa ka panag-uban sa mga tawo nga nagpaambit sa ilang kasinatian, kusog, ug paglaum sa usag usa aron ilang masulbad ang ilang komon nga problema ug matabangan ang uban nga maulian gikan sa alkoholismo.',
     about_what_is_aa: 'Unsa ang A.A.?',
-    about_what_is_aa_p1: 'Ang bugtong kinahanglanon alang sa pagkamiyembro mao ang tinguha nga mohunong sa pag-inom. Walay mga bayranan o bayad alang sa pagkamiyembro sa A.A.; kami nagsuporta sa among kaugalingon pinaagi sa among kaugalingong mga kontribusyon.',
-    about_what_is_aa_p2: 'Ang A.A. wala makig-abin sa bisan unsang sekta, denominasyon, politika, organisasyon o institusyon; dili buot moapil sa bisan unsang kontrobersiya, wala mag-endorso o mosupak sa bisan unsang mga kawsa. Ang among pangunang katuyoan mao ang pagpabiling maayo ug pagtabang sa ubang mga alkoholiko nga makab-ot ang pagka-maayo.',
+    about_what_is_aa_p1: 'Ang bugtong gikinahanglan alang sa pagkamiyembro mao ang tinguha nga mohunong sa pag-inom. Walay mga bayranan o bayad alang sa pagkamiyembro sa A.A.; kami nagsuporta sa among kaugalingon pinaagi sa among kaugalingong mga kontribusyon.',
+    about_what_is_aa_p2: 'Ang A.A. wala makig-abin sa bisan unsang sekta, denominasyon, politika, organisasyon o institusyon; dili buot moapil sa bisan unsang kontrobersiya, wala mag-endorso o mosupak sa bisan unsang mga kawsa. Ang among pangunang katuyoan mao ang pagpabiling maayo ug pagtabang sa ubang mga alkoholiko nga makab-ot ang pagkamaayo.',
     about_principles_title: 'Among mga Giya nga Prinsipyo',
     about_p1_title: 'Panaghiusa',
     about_p1_desc: 'Ang atong komon nga kaayohan kinahanglan mauna; ang personal nga pagkaayo nagdepende sa panaghiusa sa A.A.',
     about_p2_title: 'Pag-alagad',
-    about_p2_desc: 'Ang among mga lider mga sinaligan lamang nga mga sulugoon; sila wala magmando.',
+    p2_desc: 'Ang among mga lider mga sinaligan lamang nga mga sulugoon; sila wala magmando.',
     about_p3_title: 'Pagkaayo',
     about_p3_desc: 'Ang bugtong kinahanglanon alang sa pagkamiyembro sa A.A. mao ang tinguha nga mohunong sa pag-inom.',
 
