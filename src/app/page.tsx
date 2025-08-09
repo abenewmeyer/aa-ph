@@ -31,9 +31,9 @@ export default function Home() {
     },
     {
       icon: <HeartHandshake className="h-10 w-10 text-primary" />,
-      title: t('home_ai_tool_title'),
-      description: t('home_ai_tool_desc'),
-      link: '/encouragement',
+      title: t('home_contact_title'),
+      description: t('home_contact_desc'),
+      link: '/contact',
     },
   ];
 

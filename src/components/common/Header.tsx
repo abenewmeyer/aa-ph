@@ -18,7 +18,6 @@ export function Header() {
     { href: '/meetings', label: t('nav_meetings') },
     { href: '/resources', label: t('nav_resources') },
     { href: '/stories', label: t('nav_stories') },
-    { href: '/encouragement', label: t('nav_encouragement') },
     { href: '/contact', label: t('nav_contact') },
   ];
 

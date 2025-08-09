@@ -12,7 +12,6 @@ export const translations: Translations = {
     nav_meetings: 'Meetings',
     nav_resources: 'Resources',
     nav_stories: 'Stories',
-    nav_encouragement: 'AI Helper',
     nav_contact: 'Contact',
 
     // Language Switcher
@@ -34,8 +33,8 @@ export const translations: Translations = {
     home_resources_desc: 'Access pamphlets, articles, and guides for recovery.',
     home_stories_title: 'Shared Stories',
     home_stories_desc: 'Read personal stories of hope and recovery from people like you.',
-    home_ai_tool_title: 'AI Encouragement',
-    home_ai_tool_desc: 'Get personalized, encouraging messages to stay motivated.',
+    home_contact_title: 'Get In Touch',
+    home_contact_desc: 'Connect with us for support and information.',
     home_community_title: 'You Are Not Alone',
     home_community_desc: 'Join a global community dedicated to mutual support and recovery. Sharing your experience can be a powerful part of your own journey and an inspiration to others.',
     home_community_cta: 'Share Your Story',
@@ -76,20 +75,6 @@ export const translations: Translations = {
     share_form_submit: 'Submit Story',
     share_success_message: 'Thank you for sharing your story!',
 
-    // AI Encouragement Page
-    encouragement_title: 'AI Encouragement Tool',
-    encouragement_intro: 'Feeling down or need a boost? Share your goals and current thoughts to receive a personalized message of encouragement from our AI assistant.',
-    encouragement_goals_label: 'What are your sobriety goals?',
-    encouragement_goal1: 'One day at a time',
-    encouragement_goal2: 'Rebuilding relationships',
-    encouragement_goal3: 'Improving health',
-    encouragement_goal4: 'Finding inner peace',
-    encouragement_story_label: 'Share a bit about your day or how you\'re feeling:',
-    encouragement_story_placeholder: 'Today was tough because...',
-    encouragement_button_idle: 'Get Encouragement',
-    encouragement_button_loading: 'Generating...',
-    encouragement_response_title: 'A Message For You',
-
     // Contact Page
     contact_title: 'Contact & Support',
     contact_intro: 'We are here to help. Reach out through any of the channels below.',
@@ -112,7 +97,6 @@ export const translations: Translations = {
     nav_meetings: 'Mga Pulong',
     nav_resources: 'Mga Mapagkukunan',
     nav_stories: 'Mga Kwento',
-    nav_encouragement: 'AI Katulong',
     nav_contact: 'Makipag-ugnayan',
 
     // Language Switcher
@@ -134,8 +118,8 @@ export const translations: Translations = {
     home_resources_desc: 'I-access ang mga polyeto, artikulo, at gabay para sa pagbawi.',
     home_stories_title: 'Mga Ibinahaging Kwento',
     home_stories_desc: 'Basahin ang mga personal na kwento ng pag-asa at pagbawi mula sa mga taong tulad mo.',
-    home_ai_tool_title: 'Pampatibay-loob mula sa AI',
-    home_ai_tool_desc: 'Kumuha ng mga personalized na mensahe ng pampatibay-loob upang manatiling may motibasyon.',
+    home_contact_title: 'Makipag-ugnayan',
+    home_contact_desc: 'Kumonekta sa amin para sa suporta at impormasyon.',
     home_community_title: 'Hindi Ka Nag-iisa',
     home_community_desc: 'Sumali sa isang pandaigdigang komunidad na nakatuon sa suporta sa isa\'t isa at pagbawi. Ang pagbabahagi ng iyong karanasan ay maaaring maging isang malakas na bahagi ng iyong sariling paglalakbay at isang inspirasyon sa iba.',
     home_community_cta: 'Ibahagi ang Iyong Kwento',
@@ -176,20 +160,6 @@ export const translations: Translations = {
     share_form_submit: 'Isumite ang Kwento',
     share_success_message: 'Salamat sa pagbabahagi ng iyong kwento!',
 
-    // AI Encouragement Page
-    encouragement_title: 'AI Encouragement Tool',
-    encouragement_intro: 'Nalulungkot o kailangan ng tulong? Ibahagi ang iyong mga layunin at kasalukuyang iniisip upang makatanggap ng personalized na mensahe ng pampatibay-loob mula sa aming AI assistant.',
-    encouragement_goals_label: 'Ano ang iyong mga layunin sa pagiging matino?',
-    encouragement_goal1: 'Isang araw sa isang pagkakataon',
-    encouragement_goal2: 'Pagpapanumbalik ng mga relasyon',
-    encouragement_goal3: 'Pagpapabuti ng kalusugan',
-    encouragement_goal4: 'Paghahanap ng kapayapaan sa loob',
-    encouragement_story_label: 'Ibahagi ang kaunti tungkol sa iyong araw o kung ano ang iyong nararamdaman:',
-    encouragement_story_placeholder: 'Naging mahirap ang araw na ito dahil...',
-    encouragement_button_idle: 'Kumuha ng Pampatibay-loob',
-    encouragement_button_loading: 'Gumagawa...',
-    encouragement_response_title: 'Isang Mensahe Para Sa Iyo',
-
     // Contact Page
     contact_title: 'Makipag-ugnayan at Suporta',
     contact_intro: 'Narito kami upang tumulong. Makipag-ugnayan sa pamamagitan ng alinman sa mga channel sa ibaba.',
@@ -212,7 +182,6 @@ export const translations: Translations = {
     nav_meetings: 'Mga Tigom',
     nav_resources: 'Mga Kapanguhaan',
     nav_stories: 'Mga Sugilanon',
-    nav_encouragement: 'AI Katabang',
     nav_contact: 'Kontaka',
 
     // Language Switcher
@@ -234,8 +203,8 @@ export const translations: Translations = {
     home_resources_desc: 'Pag-access sa mga polyeto, artikulo, ug mga giya alang sa pagkaayo.',
     home_stories_title: 'Gipaambit nga mga Sugilanon',
     home_stories_desc: 'Basaha ang personal nga mga sugilanon sa paglaum ug pagkaayo gikan sa mga tawo nga sama kanimo.',
-    home_ai_tool_title: 'Dasig gikan sa AI',
-    home_ai_tool_desc: 'Pagkuha og personalisado, makapadasig nga mga mensahe aron magpabiling madasigon.',
+    home_contact_title: 'Pakig-kontak',
+    home_contact_desc: 'Pakig-kontak kanamo alang sa suporta ug impormasyon.',
     home_community_title: 'Wala Ka Nag-inusara',
     home_community_desc: 'Apil sa usa ka tibuok kalibutan nga komunidad nga gipahinungod sa usag usa nga suporta ug pagkaayo. Ang pagpaambit sa imong kasinatian mahimong usa ka gamhanan nga bahin sa imong kaugalingon nga panaw ug usa ka inspirasyon sa uban.',
     home_community_cta: 'Ipaambit ang Imong Sugilanon',
@@ -275,20 +244,6 @@ export const translations: Translations = {
     share_form_story_placeholder: 'Ipaambit ang imong kasinatian, kusog, ug paglaum...',
     share_form_submit: 'Isumite ang Sugilanon',
     share_success_message: 'Salamat sa pagpaambit sa imong sugilanon!',
-
-    // AI Encouragement Page
-    encouragement_title: 'AI Encouragement Tool',
-    encouragement_intro: 'Gibati ba nimo ang kaguol o nanginahanglan og kadasig? Ipaambit ang imong mga tumong ug kasamtangan nga mga hunahuna aron makadawat og personalisadong mensahe sa pagdasig gikan sa among AI assistant.',
-    encouragement_goals_label: 'Unsa ang imong mga tumong sa pagka-maayo?',
-    encouragement_goal1: 'Usa ka adlaw matag higayon',
-    encouragement_goal2: 'Pag-ayo sa mga relasyon',
-    encouragement_goal3: 'Pagpalambo sa kahimsog',
-    encouragement_goal4: 'Pagpangita sa kalinaw sa sulod',
-    encouragement_story_label: 'Ipaambit ang gamay bahin sa imong adlaw o kung unsa ang imong gibati:',
-    encouragement_story_placeholder: 'Lisud ang adlaw karon tungod kay...',
-    encouragement_button_idle: 'Pagkuha og Dasig',
-    encouragement_button_loading: 'Naghimo...',
-    encouragement_response_title: 'Usa ka Mensahe Alang Kanimo',
 
     // Contact Page
     contact_title: 'Kontaka ug Suporta',
