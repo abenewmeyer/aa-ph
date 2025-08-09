@@ -18,7 +18,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const [language, setLanguage] = useState<Language>('en');
 
   useEffect(() => {
-    const savedLanguage = localStorage.getItem('soberlink-language') as Language;
+    const savedLanguage = localStorage.getItem('aaintheph-language') as Language;
     if (savedLanguage && ['en', 'tl', 'vs'].includes(savedLanguage)) {
       setLanguage(savedLanguage);
     }
@@ -26,7 +26,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
 
   const handleSetLanguage = (lang: Language) => {
     setLanguage(lang);
-    localStorage.setItem('soberlink-language', lang);
+    localStorage.setItem('aaintheph-language', lang);
   };
 
   return (

@@ -5,7 +5,7 @@ type Translations = {
 export const translations: Translations = {
   en: {
     // General
-    appName: 'SoberLink',
+    appName: 'AA in the PH',
     learn_more: 'Learn More',
 
     // Header
@@ -98,14 +98,14 @@ export const translations: Translations = {
     contact_hotline_number: '(1-800) 555-SOBER',
     contact_email_title: 'General Inquiries',
     contact_email_desc: 'For non-urgent questions or information, you can email us.',
-    contact_email_address: 'support@soberlink.example.com',
+    contact_email_address: 'support@aaintheph.example.com',
     contact_hq_title: 'Our Headquarters',
     contact_hq_desc: 'While we are a global community, our main office is located at:',
     contact_hq_address: '123 Recovery Road, Serenity City, 10001',
   },
   tl: { // Tagalog
     // General
-    appName: 'SoberLink',
+    appName: 'AA in the PH',
     learn_more: 'Matuto Nang Higit Pa',
 
     // Header
@@ -198,14 +198,14 @@ export const translations: Translations = {
     contact_hotline_number: '(1-800) 555-SOBER',
     contact_email_title: 'Pangkalahatang Katanungan',
     contact_email_desc: 'Para sa mga hindi-agarang tanong o impormasyon, maaari kang mag-email sa amin.',
-    contact_email_address: 'support@soberlink.example.com',
+    contact_email_address: 'support@aaintheph.example.com',
     contact_hq_title: 'Aming Punong Tanggapan',
     contact_hq_desc: 'Bagama\'t kami ay isang pandaigdigang komunidad, ang aming pangunahing opisina ay matatagpuan sa:',
     contact_hq_address: '123 Recovery Road, Serenity City, 10001',
   },
   vs: { // Visayan (Cebuano)
     // General
-    appName: 'SoberLink',
+    appName: 'AA in the PH',
     learn_more: 'Pagkat-on og Dugang',
 
     // Header
@@ -298,7 +298,7 @@ export const translations: Translations = {
     contact_hotline_number: '(1-800) 555-SOBER',
     contact_email_title: 'Kinatibuk-ang mga Pangutana',
     contact_email_desc: 'Alang sa dili-dinalian nga mga pangutana o impormasyon, mahimo ka mag-email kanamo.',
-    contact_email_address: 'support@soberlink.example.com',
+    contact_email_address: 'support@aaintheph.example.com',
     contact_hq_title: 'Among Pangunang Opisina',
     contact_hq_desc: 'Bisan kami usa ka tibuok kalibutan nga komunidad, ang among pangunang opisina nahimutang sa:',
     contact_hq_address: '123 Recovery Road, Serenity City, 10001',

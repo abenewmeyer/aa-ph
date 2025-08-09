@@ -7,8 +7,8 @@ import { Footer } from '@/components/common/Footer';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 
 export const metadata: Metadata = {
-  title: 'SoberLink - Your Path to Recovery',
-  description: 'SoberLink provides resources, meeting information, and a supportive community for individuals on their journey to sobriety.',
+  title: 'AA in the PH - Alcoholics Anonymous in the Philippines',
+  description: 'AA in the PH provides resources, meeting information, and a supportive community for individuals on their journey to sobriety.',
   icons: {
     icon: '/favicon.ico',
   },
