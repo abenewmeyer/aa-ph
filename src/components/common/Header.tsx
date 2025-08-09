@@ -1,13 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { Menu, SobrietyIcon } from 'lucide-react';
+import { Menu, Languages } from 'lucide-react';
 import { useTranslation } from '@/hooks/useTranslation';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { cn } from '@/lib/utils';
 import React from 'react';
 
 export function Header() {
@@ -44,7 +43,8 @@ export function Header() {
         </Link>
 
         {isMobile ? (
-          <div className="flex-1 flex justify-end">
+          <div className="flex-1 flex justify-end items-center gap-2">
+             <LanguageSwitcher />
              <Sheet>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="icon">
@@ -63,9 +63,6 @@ export function Header() {
                       {link.label}
                     </Link>
                   ))}
-                  <div className="pt-4 border-t">
-                    <LanguageSwitcher />
-                  </div>
                 </nav>
               </SheetContent>
             </Sheet>
