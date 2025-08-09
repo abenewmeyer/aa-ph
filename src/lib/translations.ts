@@ -22,8 +22,8 @@ export const translations: Translations = {
     lang_vs: 'Visayan',
 
     // Home Page
-    home_hero_title: 'Your Path to Recovery Starts Here',
-    home_hero_subtitle: 'Find support, share your story, and access resources to help you on your journey to sobriety.',
+    home_hero_title: 'Alcoholics Anonymous in the Philippines',
+    home_hero_subtitle: 'Find meetings, literature, and recovery related activities here',
     home_hero_cta1: 'Find a Meeting',
     home_hero_cta2: 'Read Stories',
     home_features_title: 'Our Core Features',
@@ -122,8 +122,8 @@ export const translations: Translations = {
     lang_vs: 'Bisaya',
 
     // Home Page
-    home_hero_title: 'Ang Iyong Daan sa Pagbawi ay Nagsisimula Dito',
-    home_hero_subtitle: 'Maghanap ng suporta, ibahagi ang iyong kwento, at i-access ang mga mapagkukunan upang matulungan ka sa iyong paglalakbay tungo sa pagiging matino.',
+    home_hero_title: 'Alcoholics Anonymous sa Pilipinas',
+    home_hero_subtitle: 'Maghanap ng mga pulong, panitikan, at mga aktibidad na may kaugnayan sa pagbawi dito',
     home_hero_cta1: 'Maghanap ng Pulong',
     home_hero_cta2: 'Magbasa ng mga Kwento',
     home_features_title: 'Aming mga Pangunahing Tampok',
@@ -222,8 +222,8 @@ export const translations: Translations = {
     lang_vs: 'Bisaya',
 
     // Home Page
-    home_hero_title: 'Ang Imong Dalan sa Pagkaayo Nagsugod Dinhi',
-    home_hero_subtitle: 'Pangita og suporta, ipaambit ang imong sugilanon, ug pag-access sa mga kapanguhaan aron matabangan ka sa imong panaw padulong sa pagka-maayo.',
+    home_hero_title: 'Alcoholics Anonymous sa Pilipinas',
+    home_hero_subtitle: 'Pangitaa ang mga miting, literatura, ug mga kalihokan nga may kalabutan sa pagkaayo dinhi',
     home_hero_cta1: 'Pangita og Tigom',
     home_hero_cta2: 'Basaha ang mga Sugilanon',
     home_features_title: 'Among mga Pangunang Kinaiyahan',
