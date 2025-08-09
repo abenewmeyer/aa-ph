@@ -6,6 +6,14 @@ import { useTranslation } from '@/hooks/useTranslation';
 export function Footer() {
   const { t } = useTranslation();
 
+  const navLinks = [
+    { href: '/meetings', label: t('nav_meetings') },
+    { href: '/resources', label: t('nav_literature') },
+    { href: '/about', label: t('nav_about') },
+    { href: '/events', label: t('nav_events') },
+    { href: '/contact', label: t('nav_contact') },
+  ];
+
   return (
     <footer className="bg-card border-t">
       <div className="container mx-auto px-4 py-8">
@@ -15,11 +23,11 @@ export function Footer() {
             <p className="mt-2 text-sm text-muted-foreground">{t('home_hero_subtitle')}</p>
           </div>
           <div>
-            <h3 className="font-bold text-lg text-primary font-headline">{t('nav_resources')}</h3>
+            <h3 className="font-bold text-lg text-primary font-headline">{t('nav_quick_links')}</h3>
             <ul className="mt-2 space-y-2">
-              <li><Link href="/meetings" className="text-sm text-foreground hover:text-primary transition-colors">{t('nav_meetings')}</Link></li>
-              <li><Link href="/resources" className="text-sm text-foreground hover:text-primary transition-colors">{t('nav_resources')}</Link></li>
-              <li><Link href="/stories" className="text-sm text-foreground hover:text-primary transition-colors">{t('nav_stories')}</Link></li>
+              {navLinks.map(link => (
+                <li key={link.href}><Link href={link.href} className="text-sm text-foreground hover:text-primary transition-colors">{link.label}</Link></li>
+              ))}
             </ul>
           </div>
           <div>

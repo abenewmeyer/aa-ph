@@ -74,7 +74,7 @@ export default function ResourcesPage() {
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
       <div className="text-center mb-12">
-        <h1 className="text-4xl font-bold tracking-tight text-primary font-headline">{t('resources_title')}</h1>
+        <h1 className="text-4xl font-bold tracking-tight text-primary font-headline">{t('nav_literature')}</h1>
         <p className="mt-4 max-w-2xl mx-auto text-lg text-foreground/80">{t('resources_intro')}</p>
       </div>
 
@@ -96,7 +96,7 @@ export default function ResourcesPage() {
                     </Link>
                   </Button>
               </div>
-            </Card>>
+            </Card>
           ))}
         </div>
       </div>
@@ -109,7 +109,7 @@ export default function ResourcesPage() {
               <CardHeader>
                 <CardTitle>{getExtraTranslation(resource.titleKey)}</CardTitle>
                 <CardDescription>{getExtraTranslation(resource.descriptionKey)}</CardDescription>
-              </CardHeader>
+              </Header>
               <CardContent className="flex-grow"></CardContent>
               <div className="p-6 pt-0">
                  <Button asChild variant="link" className="text-accent-foreground group p-0">

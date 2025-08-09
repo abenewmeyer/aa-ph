@@ -9,38 +9,31 @@ export const translations: Translations = {
     learn_more: 'Learn More',
 
     // Header
-    nav_meetings: 'Meetings',
-    nav_resources: 'Resources',
-    nav_stories: 'Stories',
+    nav_meetings: 'Find a Meeting',
+    nav_literature: 'Literature',
+    nav_about: 'About AA',
+    nav_events: 'Upcoming Events',
     nav_contact: 'Contact',
-
-    // Language Switcher
-    lang_switcher_label: 'Language',
-    lang_en: 'English',
-    lang_tl: 'Tagalog',
-    lang_vs: 'Visayan',
+    nav_quick_links: 'Quick Links',
 
     // Home Page
     home_hero_title: 'Alcoholics Anonymous in the Philippines',
     home_hero_subtitle: 'Find meetings, literature, and recovery related activities here',
     home_hero_cta1: 'Find a Meeting',
-    home_hero_cta2: 'Read Stories',
+    home_hero_cta2: 'Read Literature',
     home_features_title: 'Our Core Features',
     home_features_subtitle: 'Tools and support for every step of your journey.',
     home_meetings_title: 'Meeting Finder',
     home_meetings_desc: 'Locate local and online meetings to connect with the community.',
     home_resources_title: 'Resource Library',
     home_resources_desc: 'Access pamphlets, articles, and guides for recovery.',
-    home_stories_title: 'Shared Stories',
-    home_stories_desc: 'Read personal stories of hope and recovery from people like you.',
+    home_about_desc: 'Learn about the history, principles, and purpose of Alcoholics Anonymous.',
     home_contact_title: 'Get In Touch',
     home_contact_desc: 'Connect with us for support and information.',
     home_community_title: 'You Are Not Alone',
     home_community_desc: 'Join a global community dedicated to mutual support and recovery. Sharing your experience can be a powerful part of your own journey and an inspiration to others.',
-    home_community_cta: 'Share Your Story',
 
     // Meeting Finder Page
-    meetings_title: 'Find a Meeting',
     meetings_intro: 'Find a meeting near you. We have both in-person and online meetings available.',
     meetings_type: 'Meeting Type',
     meetings_all: 'All',
@@ -51,29 +44,29 @@ export const translations: Translations = {
     map_placeholder: 'Map view coming soon',
 
     // Resource Library Page
-    resources_title: 'Resource Library',
     resources_intro: 'Explore our collection of pamphlets and articles to support your journey.',
     resources_pamphlets: 'Pamphlets',
     resources_articles: 'Articles',
     resource_view: 'View Resource',
 
-    // Stories Page
-    stories_title: 'Stories of Hope and Recovery',
-    stories_intro: 'Personal stories from members of the community. If you would like to share your own story, you can do so here.',
-    stories_cta: 'Share Your Story',
-    story_by: 'By',
+    // About Page
+    about_title: 'About Alcoholics Anonymous',
+    about_intro: 'Alcoholics Anonymous is an international fellowship of men and women who have had a drinking problem. It is nonprofessional, self-supporting, multiracial, apolitical, and available almost everywhere. There are no age or education requirements. Membership is open to anyone who wants to do something about his or her drinking problem.',
+    about_what_is_aa: 'What is A.A.?',
+    about_what_is_aa_p1: 'The only requirement for membership is a desire to stop drinking. There are no dues or fees for A.A. membership; we are self-supporting through our own contributions.',
+    about_what_is_aa_p2: 'A.A. is not allied with any sect, denomination, politics, organization or institution; does not wish to engage in any controversy, neither endorses nor opposes any causes. Our primary purpose is to stay sober and help other alcoholics to achieve sobriety.',
+    about_principles_title: 'Our Guiding Principles',
+    about_p1_title: 'Unity',
+    about_p1_desc: 'Our common welfare should come first; personal recovery depends upon A.A. unity.',
+    about_p2_title: 'Service',
+    about_p2_desc: 'Our leaders are but trusted servants; they do not govern.',
+    about_p3_title: 'Recovery',
+    about_p3_desc: 'The only requirement for A.A. membership is a desire to stop drinking.',
 
-    // Share Story Page
-    share_title: 'Share Your Story',
-    share_intro: 'Your story can be a source of strength and hope for others. All submissions are reviewed before publishing.',
-    share_form_name: 'Your Name (Optional)',
-    share_form_name_placeholder: 'e.g., John D.',
-    share_form_title: 'Story Title',
-    share_form_title_placeholder: 'My Journey to Sobriety',
-    share_form_story: 'Your Story',
-    share_form_story_placeholder: 'Share your experience, strength, and hope...',
-    share_form_submit: 'Submit Story',
-    share_success_message: 'Thank you for sharing your story!',
+    // Events Page
+    events_intro: 'Find and participate in upcoming events in our community.',
+    events_on: 'Events on',
+    events_none: 'No events scheduled for this day.',
 
     // Contact Page
     contact_title: 'Contact & Support',
@@ -94,38 +87,31 @@ export const translations: Translations = {
     learn_more: 'Matuto Nang Higit Pa',
 
     // Header
-    nav_meetings: 'Mga Pulong',
-    nav_resources: 'Mga Mapagkukunan',
-    nav_stories: 'Mga Kwento',
+    nav_meetings: 'Maghanap ng Pulong',
+    nav_literature: 'Literatura',
+    nav_about: 'Tungkol sa AA',
+    nav_events: 'Mga Paparating na Kaganapan',
     nav_contact: 'Makipag-ugnayan',
-
-    // Language Switcher
-    lang_switcher_label: 'Wika',
-    lang_en: 'Ingles',
-    lang_tl: 'Tagalog',
-    lang_vs: 'Bisaya',
+    nav_quick_links: 'Mga Mabilisang Link',
 
     // Home Page
     home_hero_title: 'Alcoholics Anonymous sa Pilipinas',
     home_hero_subtitle: 'Maghanap ng mga pulong, panitikan, at mga aktibidad na may kaugnayan sa pagbawi dito',
     home_hero_cta1: 'Maghanap ng Pulong',
-    home_hero_cta2: 'Magbasa ng mga Kwento',
+    home_hero_cta2: 'Magbasa ng Literatura',
     home_features_title: 'Aming mga Pangunahing Tampok',
     home_features_subtitle: 'Mga tool at suporta para sa bawat hakbang ng iyong paglalakbay.',
     home_meetings_title: 'Tagahanap ng Pulong',
     home_meetings_desc: 'Hanapin ang mga lokal at online na pulong upang kumonekta sa komunidad.',
     home_resources_title: 'Aklatan ng Mapagkukunan',
     home_resources_desc: 'I-access ang mga polyeto, artikulo, at gabay para sa pagbawi.',
-    home_stories_title: 'Mga Ibinahaging Kwento',
-    home_stories_desc: 'Basahin ang mga personal na kwento ng pag-asa at pagbawi mula sa mga taong tulad mo.',
+    home_about_desc: 'Alamin ang tungkol sa kasaysayan, mga prinsipyo, at layunin ng Alcoholics Anonymous.',
     home_contact_title: 'Makipag-ugnayan',
     home_contact_desc: 'Kumonekta sa amin para sa suporta at impormasyon.',
     home_community_title: 'Hindi Ka Nag-iisa',
     home_community_desc: 'Sumali sa isang pandaigdigang komunidad na nakatuon sa suporta sa isa\'t isa at pagbawi. Ang pagbabahagi ng iyong karanasan ay maaaring maging isang malakas na bahagi ng iyong sariling paglalakbay at isang inspirasyon sa iba.',
-    home_community_cta: 'Ibahagi ang Iyong Kwento',
 
     // Meeting Finder Page
-    meetings_title: 'Maghanap ng Pulong',
     meetings_intro: 'Maghanap ng pulong na malapit sa iyo. Mayroon kaming mga pulong na personal at online.',
     meetings_type: 'Uri ng Pulong',
     meetings_all: 'Lahat',
@@ -136,29 +122,29 @@ export const translations: Translations = {
     map_placeholder: 'Malapit nang magkaroon ng view ng mapa',
 
     // Resource Library Page
-    resources_title: 'Aklatan ng Mapagkukunan',
     resources_intro: 'Galugarin ang aming koleksyon ng mga polyeto at artikulo upang suportahan ang iyong paglalakbay.',
     resources_pamphlets: 'Mga Polyeto',
     resources_articles: 'Mga Artikulo',
     resource_view: 'Tingnan ang Mapagkukunan',
 
-    // Stories Page
-    stories_title: 'Mga Kwento ng Pag-asa at Pagbawi',
-    stories_intro: 'Mga personal na kwento mula sa mga miyembro ng komunidad. Kung nais mong ibahagi ang iyong sariling kwento, maaari mong gawin ito dito.',
-    stories_cta: 'Ibahagi ang Iyong Kwento',
-    story_by: 'Mula kay',
+    // About Page
+    about_title: 'Tungkol sa Alcoholics Anonymous',
+    about_intro: 'Ang Alcoholics Anonymous ay isang internasyonal na samahan ng mga kalalakihan at kababaihan na nagkaroon ng problema sa pag-inom. Ito ay hindi propesyonal, sariling-suportado, multiracial, apolitikal, at magagamit halos kahit saan. Walang mga kinakailangan sa edad o edukasyon. Bukas ang pagiging miyembro sa sinumang nais gumawa ng isang bagay tungkol sa kanyang problema sa pag-inom.',
+    about_what_is_aa: 'Ano ang A.A.?',
+    about_what_is_aa_p1: 'Ang tanging kinakailangan para sa pagiging miyembro ay isang pagnanais na huminto sa pag-inom. Walang mga bayarin o singil para sa pagiging miyembro ng A.A.; kami ay sariling-suportado sa pamamagitan ng aming sariling mga kontribusyon.',
+    about_what_is_aa_p2: 'Ang A.A. ay hindi kaalyado sa anumang sekta, denominasyon, pulitika, organisasyon o institusyon; hindi nais na makisali sa anumang kontrobersya, hindi nag-eendorso o tumututol sa anumang mga sanhi. Ang aming pangunahing layunin ay manatiling matino at tulungan ang ibang mga alkoholiko na makamit ang pagiging matino.',
+    about_principles_title: 'Aming Mga Gabay na Prinsipyo',
+    about_p1_title: 'Pagkakaisa',
+    about_p1_desc: 'Ang aming karaniwang kapakanan ay dapat mauna; ang personal na paggaling ay nakasalalay sa pagkakaisa ng A.A.',
+    about_p2_title: 'Paglilingkod',
+    about_p2_desc: 'Ang aming mga pinuno ay mga pinagkakatiwalaang lingkod lamang; hindi sila namamahala.',
+    about_p3_title: 'Paggaling',
+    about_p3_desc: 'Ang tanging kinakailangan para sa pagiging miyembro ng A.A. ay isang pagnanais na huminto sa pag-inom.',
 
-    // Share Story Page
-    share_title: 'Ibahagi ang Iyong Kwento',
-    share_intro: 'Ang iyong kwento ay maaaring maging mapagkukunan ng lakas at pag-asa para sa iba. Lahat ng mga isinumite ay sinusuri bago ilathala.',
-    share_form_name: 'Iyong Pangalan (Opsyonal)',
-    share_form_name_placeholder: 'hal., Juan D.',
-    share_form_title: 'Pamagat ng Kwento',
-    share_form_title_placeholder: 'Ang Aking Paglalakbay Tungo sa Pagiging Matino',
-    share_form_story: 'Iyong Kwento',
-    share_form_story_placeholder: 'Ibahagi ang iyong karanasan, lakas, at pag-asa...',
-    share_form_submit: 'Isumite ang Kwento',
-    share_success_message: 'Salamat sa pagbabahagi ng iyong kwento!',
+    // Events Page
+    events_intro: 'Hanapin at makilahok sa mga paparating na kaganapan sa aming komunidad.',
+    events_on: 'Mga kaganapan sa',
+    events_none: 'Walang nakatakdang kaganapan para sa araw na ito.',
 
     // Contact Page
     contact_title: 'Makipag-ugnayan at Suporta',
@@ -179,38 +165,31 @@ export const translations: Translations = {
     learn_more: 'Pagkat-on og Dugang',
 
     // Header
-    nav_meetings: 'Mga Tigom',
-    nav_resources: 'Mga Kapanguhaan',
-    nav_stories: 'Mga Sugilanon',
+    nav_meetings: 'Pangita og Tigom',
+    nav_literature: 'Literatura',
+    nav_about: 'Mahitungod sa AA',
+    nav_events: 'Umaabot nga mga Hitabo',
     nav_contact: 'Kontaka',
-
-    // Language Switcher
-    lang_switcher_label: 'Pinulongan',
-    lang_en: 'Ingles',
-    lang_tl: 'Tagalog',
-    lang_vs: 'Bisaya',
+    nav_quick_links: 'Dali nga mga Link',
 
     // Home Page
     home_hero_title: 'Alcoholics Anonymous sa Pilipinas',
     home_hero_subtitle: 'Pangitaa ang mga miting, literatura, ug mga kalihokan nga may kalabutan sa pagkaayo dinhi',
     home_hero_cta1: 'Pangita og Tigom',
-    home_hero_cta2: 'Basaha ang mga Sugilanon',
+    home_hero_cta2: 'Basaha ang Literatura',
     home_features_title: 'Among mga Pangunang Kinaiyahan',
     home_features_subtitle: 'Mga himan ug suporta alang sa matag lakang sa imong panaw.',
     home_meetings_title: 'Tigpangita og Tigom',
     home_meetings_desc: 'Pangitaa ang mga lokal ug online nga tigom aron makakonektar sa komunidad.',
     home_resources_title: 'Librarya sa Kapanguhaan',
     home_resources_desc: 'Pag-access sa mga polyeto, artikulo, ug mga giya alang sa pagkaayo.',
-    home_stories_title: 'Gipaambit nga mga Sugilanon',
-    home_stories_desc: 'Basaha ang personal nga mga sugilanon sa paglaum ug pagkaayo gikan sa mga tawo nga sama kanimo.',
+    home_about_desc: 'Pagkat-on mahitungod sa kasaysayan, mga prinsipyo, ug katuyoan sa Alcoholics Anonymous.',
     home_contact_title: 'Pakig-kontak',
     home_contact_desc: 'Pakig-kontak kanamo alang sa suporta ug impormasyon.',
     home_community_title: 'Wala Ka Nag-inusara',
     home_community_desc: 'Apil sa usa ka tibuok kalibutan nga komunidad nga gipahinungod sa usag usa nga suporta ug pagkaayo. Ang pagpaambit sa imong kasinatian mahimong usa ka gamhanan nga bahin sa imong kaugalingon nga panaw ug usa ka inspirasyon sa uban.',
-    home_community_cta: 'Ipaambit ang Imong Sugilanon',
 
     // Meeting Finder Page
-    meetings_title: 'Pangita og Tigom',
     meetings_intro: 'Pangita og tigom duol kanimo. Aduna kami mga tigom nga personal ug online.',
     meetings_type: 'Matang sa Tigom',
     meetings_all: 'Tanan',
@@ -221,29 +200,29 @@ export const translations: Translations = {
     map_placeholder: 'Ang pagtan-aw sa mapa moabot na sa dili madugay',
 
     // Resource Library Page
-    resources_title: 'Librarya sa Kapanguhaan',
     resources_intro: 'Susihon ang among koleksyon sa mga polyeto ug artikulo aron pagsuporta sa imong panaw.',
     resources_pamphlets: 'Mga Polyeto',
     resources_articles: 'Mga Artikulo',
     resource_view: 'Tan-awa ang Kapanguhaan',
 
-    // Stories Page
-    stories_title: 'Mga Sugilanon sa Paglaum ug Pagkaayo',
-    stories_intro: 'Personal nga mga sugilanon gikan sa mga miyembro sa komunidad. Kung gusto nimo ipaambit ang imong kaugalingon nga sugilanon, mahimo nimo kini dinhi.',
-    stories_cta: 'Ipaambit ang Imong Sugilanon',
-    story_by: 'Gikan ni',
+    // About Page
+    about_title: 'Mahitungod sa Alcoholics Anonymous',
+    about_intro: 'Ang Alcoholics Anonymous usa ka internasyonal nga panag-uban sa mga lalaki ug babaye nga adunay problema sa pag-inom. Kini dili propesyonal, nagsuporta sa kaugalingon, multiracial, apolitikal, ug anaa halos bisan asa. Walay mga kinahanglanon sa edad o edukasyon. Ang pagkamiyembro bukas sa bisan kinsa nga gustong mobuhat og usa ka butang mahitungod sa iyang problema sa pag-inom.',
+    about_what_is_aa: 'Unsa ang A.A.?',
+    about_what_is_aa_p1: 'Ang bugtong kinahanglanon alang sa pagkamiyembro mao ang tinguha nga mohunong sa pag-inom. Walay mga bayranan o bayad alang sa pagkamiyembro sa A.A.; kami nagsuporta sa among kaugalingon pinaagi sa among kaugalingong mga kontribusyon.',
+    about_what_is_aa_p2: 'Ang A.A. wala makig-abin sa bisan unsang sekta, denominasyon, politika, organisasyon o institusyon; dili buot moapil sa bisan unsang kontrobersiya, wala mag-endorso o mosupak sa bisan unsang mga kawsa. Ang among pangunang katuyoan mao ang pagpabiling maayo ug pagtabang sa ubang mga alkoholiko nga makab-ot ang pagka-maayo.',
+    about_principles_title: 'Among mga Giya nga Prinsipyo',
+    about_p1_title: 'Panaghiusa',
+    about_p1_desc: 'Ang atong komon nga kaayohan kinahanglan mauna; ang personal nga pagkaayo nagdepende sa panaghiusa sa A.A.',
+    about_p2_title: 'Pag-alagad',
+    about_p2_desc: 'Ang among mga lider mga sinaligan lamang nga mga sulugoon; sila wala magmando.',
+    about_p3_title: 'Pagkaayo',
+    about_p3_desc: 'Ang bugtong kinahanglanon alang sa pagkamiyembro sa A.A. mao ang tinguha nga mohunong sa pag-inom.',
 
-    // Share Story Page
-    share_title: 'Ipaambit ang Imong Sugilanon',
-    share_intro: 'Ang imong sugilanon mahimong tinubdan sa kusog ug paglaum alang sa uban. Ang tanan nga gisumite gisusi sa dili pa imantala.',
-    share_form_name: 'Imong Ngalan (Opsyonal)',
-    share_form_name_placeholder: 'e.g., John D.',
-    share_form_title: 'Ulohan sa Sugilanon',
-    share_form_title_placeholder: 'Akong Panaw Padulong sa Pagka-maayo',
-    share_form_story: 'Imong Sugilanon',
-    share_form_story_placeholder: 'Ipaambit ang imong kasinatian, kusog, ug paglaum...',
-    share_form_submit: 'Isumite ang Sugilanon',
-    share_success_message: 'Salamat sa pagpaambit sa imong sugilanon!',
+    // Events Page
+    events_intro: 'Pangitaa ug apil sa umaabot nga mga kalihokan sa atong komunidad.',
+    events_on: 'Mga hitabo sa',
+    events_none: 'Walay naka-iskedyul nga mga hitabo alang niining adlawa.',
 
     // Contact Page
     contact_title: 'Kontaka ug Suporta',

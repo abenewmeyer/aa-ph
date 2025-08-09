@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { ArrowRight, BookOpen, HeartHandshake, MapPin, MessageSquareQuote } from 'lucide-react';
+import { ArrowRight, BookOpen, HeartHandshake, MapPin, Users } from 'lucide-react';
 import { useTranslation } from '@/hooks/useTranslation';
 
 export default function Home() {
@@ -24,10 +24,10 @@ export default function Home() {
       link: '/resources',
     },
     {
-      icon: <MessageSquareQuote className="h-10 w-10 text-primary" />,
-      title: t('home_stories_title'),
-      description: t('home_stories_desc'),
-      link: '/stories',
+      icon: <Users className="h-10 w-10 text-primary" />,
+      title: t('nav_about'),
+      description: t('home_about_desc'),
+      link: '/about',
     },
     {
       icon: <HeartHandshake className="h-10 w-10 text-primary" />,
@@ -52,7 +52,7 @@ export default function Home() {
               <Link href="/meetings">{t('home_hero_cta1')}</Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link href="/stories">{t('home_hero_cta2')}</Link>
+              <Link href="/resources">{t('home_hero_cta2')}</Link>
             </Button>
           </div>
         </div>
@@ -105,9 +105,6 @@ export default function Home() {
             <p className="mt-4 text-lg text-foreground/80">
               {t('home_community_desc')}
             </p>
-            <Button asChild className="mt-6" size="lg">
-              <Link href="/share">{t('home_community_cta')}</Link>
-            </Button>
           </div>
         </div>
       </section>

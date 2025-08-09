@@ -16,8 +16,9 @@ export function Header() {
 
   const navLinks = [
     { href: '/meetings', label: t('nav_meetings') },
-    { href: '/resources', label: t('nav_resources') },
-    { href: '/stories', label: t('nav_stories') },
+    { href: '/resources', label: t('nav_literature') },
+    { href: '/about', label: t('nav_about') },
+    { href: '/events', label: t('nav_events') },
     { href: '/contact', label: t('nav_contact') },
   ];
 
