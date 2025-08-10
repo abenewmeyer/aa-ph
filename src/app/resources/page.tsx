@@ -65,8 +65,9 @@ export default function ResourcesPage() {
   const { t, language } = useTranslation();
 
   const getExtraTranslation = (key: string) => {
+    // @ts-ignore
     return extraTranslations[language][key] || key;
-  }
+  };
 
   const pamphlets = mockResources.filter(r => r.type === 'Pamphlet');
   const articles = mockResources.filter(r => r.type === 'Article');
@@ -109,7 +110,7 @@ export default function ResourcesPage() {
               <CardHeader>
                 <CardTitle>{getExtraTranslation(resource.titleKey)}</CardTitle>
                 <CardDescription>{getExtraTranslation(resource.descriptionKey)}</CardDescription>
-              </Header>
+              </CardHeader>
               <CardContent className="flex-grow"></CardContent>
               <div className="p-6 pt-0">
                  <Button asChild variant="link" className="text-accent-foreground group p-0">
