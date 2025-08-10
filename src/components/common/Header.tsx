@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Menu, Languages } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { useTranslation } from '@/hooks/useTranslation';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -16,6 +16,7 @@ export function Header() {
   const navLinks = [
     { href: '/meetings', label: t('nav_meetings') },
     { href: '/resources', label: t('nav_literature') },
+    { href: '/community', label: t('nav_community') },
     { href: '/about', label: t('nav_about') },
     { href: '/events', label: t('nav_events') },
     { href: '/contact', label: t('nav_contact') },

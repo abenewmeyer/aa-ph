@@ -11,6 +11,7 @@ export const translations: Translations = {
     // Header
     nav_meetings: 'Find a Meeting',
     nav_literature: 'Literature',
+    nav_community: 'Community',
     nav_about: 'About AA',
     nav_events: 'Upcoming Events',
     nav_contact: 'Contact',
@@ -77,9 +78,13 @@ export const translations: Translations = {
     contact_email_title: 'General Inquiries',
     contact_email_desc: 'For non-urgent questions or information, you can email us.',
     contact_email_address: 'support@aaintheph.example.com',
-    contact_hq_title: 'Our Headquarters',
-    contact_hq_desc: 'While we are a global community, our main office is located at:',
-    contact_hq_address: '123 Recovery Road, Serenity City, 10001',
+    
+    // Community Page
+    community_title: 'Community Hub',
+    community_intro: 'Connect with fellow members, share your story, and find support in a safe and anonymous environment.',
+    community_forum_title: 'Community Forum',
+    community_placeholder: 'To foster a safe and supportive environment, we are exploring dedicated community platforms like Discourse or Circle. These platforms offer robust tools for moderation, privacy, and user management, which are essential for our fellowship.',
+    community_coming_soon: 'A dedicated space for our community is coming soon.',
   },
   tl: { // Tagalog
     // General
@@ -89,6 +94,7 @@ export const translations: Translations = {
     // Header
     nav_meetings: 'Maghanap ng Pulong',
     nav_literature: 'Literatura',
+    nav_community: 'Komunidad',
     nav_about: 'Tungkol sa AA',
     nav_events: 'Mga Paparating na Kaganapan',
     nav_contact: 'Makipag-ugnayan',
@@ -155,9 +161,13 @@ export const translations: Translations = {
     contact_email_title: 'Pangkalahatang Katanungan',
     contact_email_desc: 'Para sa mga hindi-agarang tanong o impormasyon, maaari kang mag-email sa amin.',
     contact_email_address: 'support@aaintheph.example.com',
-    contact_hq_title: 'Aming Punong Tanggapan',
-    contact_hq_desc: 'Bagama\'t kami ay isang pandaigdigang komunidad, ang aming pangunahing opisina ay matatagpuan sa:',
-    contact_hq_address: '123 Recovery Road, Serenity City, 10001',
+    
+    // Community Page
+    community_title: 'Sentro ng Komunidad',
+    community_intro: 'Kumonekta sa mga kapwa miyembro, ibahagi ang iyong kuwento, at maghanap ng suporta sa isang ligtas at hindi kilalang kapaligiran.',
+    community_forum_title: 'Forum ng Komunidad',
+    community_placeholder: 'Upang mapalago ang isang ligtas at sumusuportang kapaligiran, sinusuri namin ang mga nakalaang platform ng komunidad tulad ng Discourse o Circle. Nag-aalok ang mga platform na ito ng matatag na mga tool para sa pag-moderate, privacy, at pamamahala ng gumagamit, na mahalaga para sa aming samahan.',
+    community_coming_soon: 'Isang nakalaang espasyo para sa aming komunidad ay malapit na.',
   },
   vs: { // Visayan (Cebuano)
     // General
@@ -167,6 +177,7 @@ export const translations: Translations = {
     // Header
     nav_meetings: 'Pangita og Tigom',
     nav_literature: 'Literatura',
+    nav_community: 'Komunidad',
     nav_about: 'Mahitungod sa AA',
     nav_events: 'Umaabot nga mga Hitabo',
     nav_contact: 'Kontaka',
@@ -233,8 +244,12 @@ export const translations: Translations = {
     contact_email_title: 'Kinatibuk-ang mga Pangutana',
     contact_email_desc: 'Alang sa dili-dinalian nga mga pangutana o impormasyon, mahimo ka mag-email kanamo.',
     contact_email_address: 'support@aaintheph.example.com',
-    contact_hq_title: 'Among Pangunang Opisina',
-    contact_hq_desc: 'Bisan kami usa ka tibuok kalibutan nga komunidad, ang among pangunang opisina nahimutang sa:',
-    contact_hq_address: '123 Recovery Road, Serenity City, 10001',
+
+    // Community Page
+    community_title: 'Sentro sa Komunidad',
+    community_intro: 'Pakig-uban sa mga isigka-miyembro, ipaambit ang imong istorya, ug pangitaa ang suporta sa usa ka luwas ug dili mailhan nga palibot.',
+    community_forum_title: 'Forum sa Komunidad',
+    community_placeholder: 'Aron mapalambo ang usa ka luwas ug matinabangon nga palibot, among gisuhid ang mga dedikado nga plataporma sa komunidad sama sa Discourse o Circle. Kini nga mga plataporma nagtanyag og lig-on nga mga himan alang sa pag-moderate, pagkapribado, ug pagdumala sa tiggamit, nga hinungdanon alang sa among panag-uban.',
+    community_coming_soon: 'Usa ka dedikado nga luna alang sa among komunidad hapit na moabut.',
   },
 };
