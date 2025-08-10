@@ -49,6 +49,8 @@ export const translations: Translations = {
     resources_pamphlets: 'Pamphlets',
     resources_articles: 'Articles',
     resource_view: 'View Resource',
+    resources_translation_info_title: 'Translation Notice',
+    resources_translation_info_desc: 'Translations for the Big Book and the Twelve and Twelve (12&12) into Tagalog and Visayan are currently in progress. Other dialects will become available soon. Please check back often or contact us if you would like to volunteer.',
 
     // About Page
     about_title: 'About Alcoholics Anonymous',
@@ -132,6 +134,8 @@ export const translations: Translations = {
     resources_pamphlets: 'Mga Polyeto',
     resources_articles: 'Mga Artikulo',
     resource_view: 'Tingnan ang Mapagkukunan',
+    resources_translation_info_title: 'Paunawa sa Pagsasalin',
+    resources_translation_info_desc: 'Kasalukuyang isinasalin ang Big Book at ang Twelve and Twelve (12&12) sa Tagalog at Visayan. Magiging available din ang ibang mga diyalekto sa lalong madaling panahon. Mangyaring bumalik nang madalas o makipag-ugnayan sa amin kung nais mong mag-volunteer.',
 
     // About Page
     about_title: 'Tungkol sa Alcoholics Anonymous',
@@ -215,6 +219,8 @@ export const translations: Translations = {
     resources_pamphlets: 'Mga Polyeto',
     resources_articles: 'Mga Artikulo',
     resource_view: 'Tan-awa ang Kapanguhaan',
+    resources_translation_info_title: 'Pahibalo sa Paghubad',
+    resources_translation_info_desc: 'Ang mga paghubad alang sa Big Book ug sa Twelve and Twelve (12&12) ngadto sa Tagalog ug Visayan anaa karon sa proseso. Ang ubang mga diyalekto mahimong magamit sa dili madugay. Palihug balik-balik og tan-aw o kontaka kami kung gusto nimo mag-volunteer.',
 
     // About Page
     about_title: 'Mahitungod sa Alcoholics Anonymous',

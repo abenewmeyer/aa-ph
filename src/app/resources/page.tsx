@@ -3,9 +3,10 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { BookOpen, FileText, ArrowRight } from 'lucide-react';
+import { BookOpen, FileText, ArrowRight, AlertTriangle } from 'lucide-react';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { Resource } from '@/lib/types';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const mockResources: Resource[] = [
   { id: 'p1', titleKey: 'resource_p1_title', descriptionKey: 'resource_p1_desc', link: '#', type: 'Pamphlet' },
@@ -78,6 +79,14 @@ export default function ResourcesPage() {
         <h1 className="text-4xl font-bold tracking-tight text-primary font-headline">{t('nav_literature')}</h1>
         <p className="mt-4 max-w-2xl mx-auto text-lg text-foreground/80">{t('resources_intro')}</p>
       </div>
+
+      <Alert className="mb-12 bg-secondary">
+        <AlertTriangle className="h-4 w-4" />
+        <AlertTitle>{t('resources_translation_info_title')}</AlertTitle>
+        <AlertDescription>
+          {t('resources_translation_info_desc')}
+        </AlertDescription>
+      </Alert>
 
       <div>
         <h2 className="text-3xl font-bold font-headline text-accent mb-6 flex items-center gap-3"><FileText /> {t('resources_pamphlets')}</h2>
