@@ -1,7 +1,7 @@
 'use client';
 
 import { useContext } from 'react';
-import { Languages } from 'lucide-react';
+import { Languages, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -19,21 +19,28 @@ export function LanguageSwitcher() {
   const { language, setLanguage } = useContext(LanguageContext);
   const { t } = useTranslation();
 
+  const languages = {
+    en: t('lang_en_full'),
+    tl: t('lang_tl_full'),
+    vs: t('lang_vs_full'),
+  };
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon">
+        <Button variant="ghost" className="flex items-center gap-2">
           <Languages className="h-5 w-5" />
-          <span className="sr-only">{t('lang_switcher_label')}</span>
+          <span>{languages[language]}</span>
+          <ChevronDown className="h-4 w-4" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuLabel>{t('lang_switcher_label')}</DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuRadioGroup value={language} onValueChange={(value) => setLanguage(value as 'en' | 'tl' | 'vs')}>
-          <DropdownMenuRadioItem value="en">{t('lang_en')}</DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="tl">{t('lang_tl')}</DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="vs">{t('lang_vs')}</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="en">{languages.en}</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="tl">{languages.tl}</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="vs">{languages.vs}</DropdownMenuRadioItem>
         </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>

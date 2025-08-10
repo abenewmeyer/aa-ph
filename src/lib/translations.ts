@@ -8,6 +8,15 @@ export const translations: Translations = {
     appName: 'AA in the PH',
     learn_more: 'Learn More',
 
+    // Language Switcher
+    lang_switcher_label: 'Select Language',
+    lang_en: 'EN',
+    lang_tl: 'TL',
+    lang_vs: 'VS',
+    lang_en_full: 'English',
+    lang_tl_full: 'Tagalog',
+    lang_vs_full: 'Visayan',
+
     // Header
     nav_meetings: 'Find a Meeting',
     nav_literature: 'Literature',
@@ -87,11 +96,38 @@ export const translations: Translations = {
     community_forum_title: 'Community Forum',
     community_placeholder: 'To foster a safe and supportive environment, we are exploring dedicated community platforms like Discourse or Circle. These platforms offer robust tools for moderation, privacy, and user management, which are essential for our fellowship.',
     community_coming_soon: 'A dedicated space for our community is coming soon.',
+
+    // Share Story Page
+    share_title: 'Share Your Story',
+    share_intro: 'Your story has power. By sharing it, you can help others know they are not alone. All stories are reviewed for anonymity and safety before being published.',
+    share_form_name: 'Name (Optional)',
+    share_form_name_placeholder: 'Anonymous',
+    share_form_title: 'Title of Your Story',
+    share_form_title_placeholder: 'e.g., My Journey to Sobriety',
+    share_form_story: 'Your Story',
+    share_form_story_placeholder: 'Share your experience, strength, and hope...',
+    share_form_submit: 'Submit My Story',
+    share_success_message: 'Thank you for sharing your story!',
+
+    // Stories Page
+    stories_title: 'Shared Stories',
+    stories_intro: 'Read stories of experience, strength, and hope from fellow members.',
+    stories_cta: 'Share Your Own Story',
+    story_by: 'by',
   },
   tl: { // Tagalog
     // General
     appName: 'AA in the PH',
     learn_more: 'Matuto Nang Higit Pa',
+
+    // Language Switcher
+    lang_switcher_label: 'Pumili ng Wika',
+    lang_en: 'EN',
+    lang_tl: 'TL',
+    lang_vs: 'VS',
+    lang_en_full: 'Ingles',
+    lang_tl_full: 'Tagalog',
+    lang_vs_full: 'Bisaya',
 
     // Header
     nav_meetings: 'Maghanap ng Pulong',
@@ -172,11 +208,38 @@ export const translations: Translations = {
     community_forum_title: 'Forum ng Komunidad',
     community_placeholder: 'Upang mapalago ang isang ligtas at sumusuportang kapaligiran, sinusuri namin ang mga nakalaang platform ng komunidad tulad ng Discourse o Circle. Nag-aalok ang mga platform na ito ng matatag na mga tool para sa pag-moderate, privacy, at pamamahala ng gumagamit, na mahalaga para sa aming samahan.',
     community_coming_soon: 'Isang nakalaang espasyo para sa aming komunidad ay malapit na.',
+
+    // Share Story Page
+    share_title: 'Ibahagi ang Iyong Kuwento',
+    share_intro: 'Ang iyong kuwento ay may kapangyarihan. Sa pagbabahagi nito, matutulungan mo ang iba na malaman na hindi sila nag-iisa. Ang lahat ng mga kuwento ay sinusuri para sa pagiging hindi kilala at kaligtasan bago mailathala.',
+    share_form_name: 'Pangalan (Opsyonal)',
+    share_form_name_placeholder: 'Hindi kilala',
+    share_form_title: 'Pamagat ng Iyong Kuwento',
+    share_form_title_placeholder: 'Hal., Ang Aking Paglalakbay sa Pagiging Matino',
+    share_form_story: 'Ang Iyong Kuwento',
+    share_form_story_placeholder: 'Ibahagi ang iyong karanasan, lakas, at pag-asa...',
+    share_form_submit: 'Isumite ang Aking Kuwento',
+    share_success_message: 'Salamat sa pagbabahagi ng iyong kuwento!',
+
+    // Stories Page
+    stories_title: 'Mga Ibinahaging Kuwento',
+    stories_intro: 'Magbasa ng mga kuwento ng karanasan, lakas, at pag-asa mula sa mga kapwa miyembro.',
+    stories_cta: 'Ibahagi ang Iyong Sariling Kuwento',
+    story_by: 'ni',
   },
   vs: { // Visayan (Cebuano)
     // General
     appName: 'AA in the PH',
     learn_more: 'Pagkat-on og Dugang',
+
+    // Language Switcher
+    lang_switcher_label: 'Pagpili og Pinulongan',
+    lang_en: 'EN',
+    lang_tl: 'TL',
+    lang_vs: 'VS',
+    lang_en_full: 'Iningles',
+    lang_tl_full: 'Tagalog',
+    lang_vs_full: 'Bisaya',
 
     // Header
     nav_meetings: 'Pangita og Tigom',
@@ -257,5 +320,23 @@ export const translations: Translations = {
     community_forum_title: 'Forum sa Komunidad',
     community_placeholder: 'Aron mapalambo ang usa ka luwas ug matinabangon nga palibot, among gisuhid ang mga dedikado nga plataporma sa komunidad sama sa Discourse o Circle. Kini nga mga plataporma nagtanyag og lig-on nga mga himan alang sa pag-moderate, pagkapribado, ug pagdumala sa tiggamit, nga hinungdanon alang sa among panag-uban.',
     community_coming_soon: 'Usa ka dedikado nga luna alang sa among komunidad hapit na moabut.',
+
+    // Share Story Page
+    share_title: 'Ipaambit ang Imong Istorya',
+    share_intro: 'Ang imong istorya adunay gahum. Pinaagi sa pagpaambit niini, makatabang ka sa uban nga mahibal-an nga wala sila mag-inusara. Ang tanan nga mga istorya gisusi alang sa pagka-dili mailhan ug pagkaluwas sa dili pa kini mamantala.',
+    share_form_name: 'Ngalan (Opsyonal)',
+    share_form_name_placeholder: 'Dili mailhan',
+    share_form_title: 'Ulohan sa Imong Istorya',
+    share_form_title_placeholder: 'Pananglitan, Ang Akong Panaw sa Pagka-maayo',
+    share_form_story: 'Imong Istorya',
+    share_form_story_placeholder: 'Ipaambit ang imong kasinatian, kusog, ug paglaum...',
+    share_form_submit: 'Isumiter ang Akong Istorya',
+    share_success_message: 'Salamat sa pagpaambit sa imong istorya!',
+
+    // Stories Page
+    stories_title: 'Gipaambit nga mga Istorya',
+    stories_intro: 'Basaha ang mga istorya sa kasinatian, kusog, ug paglaum gikan sa mga isigka-miyembro.',
+    stories_cta: 'Ipaambit ang Imong Kaugalingong Istorya',
+    story_by: 'ni',
   },
 };
