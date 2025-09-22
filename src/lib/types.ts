@@ -4,8 +4,12 @@ export interface Meeting {
   day: string;
   time: string;
   location: string;
-  address: string;
-  type: 'Open' | 'Closed';
+  address?: string;
+  type: 'Open' | 'Closed' | 'Info' | 'Al-Anon' | 'Contact';
+  language: string;
+  mapLink?: string;
+  notes?: string;
+  contact?: string;
 }
 
 export interface Resource {

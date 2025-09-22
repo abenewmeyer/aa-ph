@@ -2,99 +2,208 @@
 
 import { useState } from 'react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Label } from '@/components/ui/label';
-import { Map, MapPin } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { Map, MapPin, ExternalLink, Mail, Phone, Users } from 'lucide-react';
 import { useTranslation } from '@/hooks/useTranslation';
-import type { Meeting } from '@/lib/types';
+import Link from 'next/link';
+import { Badge } from '@/components/ui/badge';
 
-const mockMeetings: Meeting[] = [
-  { id: '1', name: 'Sunrise Sobriety', day: 'Mondays', time: '7:00 AM', location: 'Community Center', address: '123 Main St, Anytown', type: 'Open' },
-  { id: '2', name: 'New Beginnings Group', day: 'Tuesdays', time: '8:00 PM', location: 'St. John\'s Church', address: '456 Oak Ave, Anytown', type: 'Closed' },
-  { id: '3', name: 'One Day at a Time', day: 'Wednesdays', time: '12:00 PM', location: 'Online Meeting', address: 'Zoom Link', type: 'Open' },
-  { id: '4', name: 'Gratitude Group', day: 'Thursdays', time: '6:30 PM', location: 'Serenity Hall', address: '789 Pine Ln, Anytown', type: 'Open' },
-  { id: '5', name: 'Keep It Simple', day: 'Fridays', time: '9:00 PM', location: 'Online Meeting', address: 'Google Meet', type: 'Closed' },
-  { id: '6', name: 'Weekend Warriors', day: 'Saturdays', time: '10:00 AM', location: 'Community Center', address: '123 Main St, Anytown', type: 'Open' },
+interface Meeting {
+  id: string;
+  name: string;
+  day: string;
+  time: string;
+  location: string;
+  address?: string;
+  type: 'Open' | 'Closed' | 'Info' | 'Al-Anon' | 'Contact';
+  language: string;
+  mapLink?: string;
+  notes?: string;
+  contact?: string;
+}
+
+const newMeetings: Meeting[] = [
+    // Redemptorist
+    { id: 'r1', name: 'Topic / Discussion', day: 'Monday', time: '7:00 PM - 8:00 PM', location: 'Redemptorist Church, The Convento conference room', address: 'off Juana Osmena Street – on Aboitiz Street and Queen’s Road', type: 'Closed', language: 'English', mapLink: 'https://maps.app.goo.gl/YiXEG7KDMSfRVSR66'},
+    { id: 'r2', name: '12 & 12 / Came to believe / Living sober', day: 'Thursday', time: '7:00 PM - 8:00 PM', location: 'Redemptorist Church, The Convento conference room', address: 'off Juana Osmena Street – on Aboitiz Street and Queen’s Road', type: 'Closed', language: 'English', mapLink: 'https://maps.app.goo.gl/YiXEG7KDMSfRVSR66'},
+    { id: 'r3', name: 'Open Meeting', day: 'Friday', time: '7:00 PM - 8:00 PM', location: 'Redemptorist Church, The Convento conference room', address: 'off Juana Osmena Street – on Aboitiz Street and Queen’s Road', type: 'Open', language: 'Cebuano', mapLink: 'https://maps.app.goo.gl/YiXEG7KDMSfRVSR66'},
+    { id: 'r4', name: 'Big Book Reading', day: 'Saturday', time: '7:00 PM - 8:00 PM', location: 'Redemptorist Church, The Convento conference room', address: 'off Juana Osmena Street – on Aboitiz Street and Queen’s Road', type: 'Open', language: 'English', mapLink: 'https://maps.app.goo.gl/YiXEG7KDMSfRVSR66'},
+    // Other Cebu
+    { id: 'c1', name: 'AA Meeting', day: 'Monday', time: '10:30 AM', location: 'Starbucks Coffee shop, SM Seaside Mall', type: 'Open', language: 'English', mapLink: 'https://maps.app.goo.gl/D35poHhWSVKcfKq99'},
+    { id: 'c2', name: 'As Bill Sees It', day: 'Tuesday', time: '12:00 PM', location: 'Elegant Circle Inn, 3rd Floor coffeeshop', address: 'Fuente Circle', type: 'Open', language: 'English', contact: 'Ted 0917 103 9800', mapLink: 'https://maps.app.goo.gl/6eeHd2v1KhLUFCNd9'},
+    { id: 'c3', name: 'AA Meeting', day: 'Tuesday', time: '6:00 PM', location: 'Coffee Bean and Tea Leaf @ Ayala Mall', address: 'Ground floor on the terrace area', type: 'Open', language: 'English', mapLink: 'https://maps.app.goo.gl/gw2W9WJFBDxPeU236'},
+    { id: 'c4', name: 'AA Stick Meeting', day: 'Wednesday', time: '10:30 AM', location: 'Denny\'s Restaurant, Robinson Galleria', address: 'First floor. Some meet at 10am for breakfast.', type: 'Open', language: 'English', mapLink: 'https://maps.app.goo.gl/XmbZ9cbgvFXSH1dUA'},
+    { id: 'c5', name: 'Step Meeting', day: 'Wednesday', time: '6:30 PM', location: 'Don Bosco Retreat House', address: 'Lawaan, Km 11, Cebu South Road, Talisay', type: 'Open', language: 'English', mapLink: 'https://goo.gl/maps/example'}, // Placeholder map link
+    { id: 'c6', name: 'Sticking to Recovery', day: 'Thursday', time: '12:00 PM', location: 'Elegant Circle Inn, 3rd floor Coffeeshop', address: 'Fuente Circle', type: 'Open', language: 'English', contact: 'Bob: 0919 331 1999', mapLink: 'https://maps.app.goo.gl/6eeHd2v1KhLUFCNd9'},
+    { id: 'c7', name: 'AA Meeting', day: 'Friday', time: '10:30 AM', location: 'Don Bosco Retreat House', address: 'Lawaan, Km 11, Cebu South Road, Talisay', type: 'Open', language: 'English', mapLink: 'https://goo.gl/maps/example'}, // Placeholder map link
+    { id: 'c8', name: 'AA Meeting', day: 'Friday', time: '6:00 PM', location: 'Coffee Bean and Tea Leaf @ Ayala Mall', address: 'Ground floor on the terrace area', type: 'Open', language: 'English', mapLink: 'https://maps.app.goo.gl/gw2W9WJFBDxPeU236'},
+    { id: 'c9', name: 'Pardo Smoke', day: 'Saturday', time: '09:30 AM', location: 'E. Sabellano Street, Basak Pardo', type: 'Open', language: 'English', contact: 'Timmy S. 0991-709-1156 or Anne M. 0932-888-6701', mapLink: 'https://maps.app.goo.gl/urGB7akzwcHgi3c79'},
+    // Mandaue
+    { id: 'm1', name: 'Open Meeting', day: 'Wednesday', time: '7:00 PM', location: 'TIEZA Building, Corner Ouano Avenue, Brgy Centro, Mandaue City', type: 'Open', language: 'Cebuano/English', contact: 'Renan - 0929-089 9049', mapLink: 'https://maps.app.goo.gl/w9SZ19Bu2txFkPZU8'},
+    // Bantayan
+    { id: 'b1', name: 'Bantayan AA Group # 1', day: 'Tuesday & Friday', time: '1:00 PM', location: 'Parochial Hall, beside St. Peter and Paul’s Church', address: 'Bantayan town, upstairs', type: 'Open', language: 'English/Local', contact: 'Cherry M. (dialect) #0950-892 5832 or Bill B. (English) #0945-698 2469', mapLink: 'https://maps.app.goo.gl/w9SZ19Bu2txFkPZU8'},
+    // Al-Anon
+    { id: 'al1', name: 'Al-Anon Meeting', day: 'Friday', time: '10:30 AM', location: 'Don Bosco Retreat House', address: 'Lawaan, Km 11, Cebu South Road, Talisay', type: 'Al-Anon', language: 'English', contact: 'Melody 0926 736 611', mapLink: 'https://goo.gl/maps/example' }, // Placeholder map link
+    // Contacts
+    { id: 'co1', name: 'Zoom & General Inquiries', type: 'Contact', day: 'Email', time: '', location: 'aa.cebu@gmail.com', language: 'English/Visayan', notes: 'If you are interested to join our Zoom meetings, please send us an email.'},
+    { id: 'co2', name: 'AA Contact', type: 'Contact', day: 'Phone', time: '', location: 'Anne M. – 0968-419 7491', language: 'English/Visayan'},
+    { id: 'co3', name: 'AA Contact', type: 'Contact', day: 'Phone', time: '', location: 'Rod M. – 0917-102 3852', language: 'English'},
+    { id: 'co4', name: 'AA Contact', type: 'Contact', day: 'Phone', time: '', location: 'Mo – 0922-631 6914', language: 'English'},
 ];
 
+const InfoCard: React.FC<{ title: string; children: React.ReactNode; icon: React.ReactNode }> = ({ title, children, icon }) => (
+    <Card className="bg-secondary">
+        <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-base font-semibold">
+                {icon}
+                {title}
+            </CardTitle>
+        </CardHeader>
+        <CardContent>
+            {children}
+        </CardContent>
+    </Card>
+);
 
 export default function MeetingsPage() {
   const { t } = useTranslation();
-  const [filter, setFilter] = useState<'All' | 'Open' | 'Closed'>('All');
+  const [searchQuery, setSearchQuery] = useState('');
 
-  const filteredMeetings = mockMeetings.filter(meeting => {
-    if (filter === 'All') return true;
-    return meeting.type === filter;
+  const filteredMeetings = newMeetings.filter(meeting => {
+    const query = searchQuery.toLowerCase();
+    const searchableContent = [
+        meeting.name,
+        meeting.day,
+        meeting.location,
+        meeting.address,
+        meeting.language,
+        meeting.type,
+    ].join(' ').toLowerCase();
+    return searchableContent.includes(query);
   });
+  
+  const meetingList = filteredMeetings.filter(m => m.type === 'Open' || m.type === 'Closed');
+  const contactList = filteredMeetings.filter(m => m.type === 'Contact');
+  const alAnonList = filteredMeetings.filter(m => m.type === 'Al-Anon');
+  const zoomInfo = contactList.find(c => c.name.includes('Zoom'));
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
       <div className="text-center mb-12">
         <h1 className="text-4xl font-bold tracking-tight text-primary font-headline">{t('nav_meetings')}</h1>
-        <p className="mt-4 max-w-2xl mx-auto text-lg text-foreground/80">{t('meetings_intro')}</p>
+        <p className="mt-4 max-w-3xl mx-auto text-lg text-foreground/80">{t('meetings_intro')}</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-1">
-          <Card>
-            <CardHeader>
-              <CardTitle>{t('meetings_type')}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <RadioGroup value={filter} onValueChange={(value) => setFilter(value as any)}>
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="All" id="r1" />
-                  <Label htmlFor="r1">{t('meetings_all')}</Label>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="Open" id="r2" />
-                  <Label htmlFor="r2">{t('meetings_open')}</Label>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="Closed" id="r3" />
-                  <Label htmlFor="r3">{t('meetings_closed')}</Label>
-                </div>
-              </RadioGroup>
-            </CardContent>
-          </Card>
-          <Card className="mt-8">
-            <CardHeader>
-                <CardTitle className="flex items-center gap-2"><Map /> {t('map_placeholder')}</CardTitle>
-            </CardHeader>
-            <CardContent>
-                <div className="aspect-video bg-muted rounded-md flex items-center justify-center text-muted-foreground">
-                    <p>{t('map_placeholder')}</p>
-                </div>
-            </CardContent>
-          </Card>
-        </div>
+        <aside className="lg:col-span-1 space-y-8 lg:sticky top-20 self-start">
+            <Card>
+                <CardHeader>
+                    <CardTitle>Search Meetings</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <Input 
+                        placeholder="Search by name, location, day..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                    />
+                </CardContent>
+            </Card>
 
-        <div className="lg:col-span-2 space-y-6">
-          {filteredMeetings.map((meeting) => (
+            {zoomInfo && (
+                 <InfoCard title={zoomInfo.name} icon={<Mail className="h-5 w-5 text-accent-foreground" />}>
+                     <p className="text-sm text-muted-foreground">{zoomInfo.notes}</p>
+                    <p className="font-semibold text-accent mt-2">{zoomInfo.location}</p>
+                 </InfoCard>
+            )}
+
+            {contactList.length > 0 && (
+                 <InfoCard title="AA Contacts" icon={<Phone className="h-5 w-5 text-accent-foreground" />}>
+                    <ul className="space-y-2 text-sm">
+                       {contactList.filter(c => !c.name.includes('Zoom')).map(c => (
+                            <li key={c.id} className="flex justify-between">
+                                <span>{c.location}</span>
+                                <Badge variant="outline">{c.language}</Badge>
+                            </li>
+                       ))}
+                    </ul>
+                 </InfoCard>
+            )}
+
+            {alAnonList.length > 0 && (
+                <InfoCard title="Al-Anon Meetings" icon={<Users className="h-5 w-5 text-accent-foreground" />}>
+                    <p className="text-sm text-muted-foreground mb-4">For friends and families of problem drinkers.</p>
+                    {alAnonList.map(meeting => (
+                         <div key={meeting.id}>
+                            <p className="font-semibold">{meeting.day} at {meeting.time}</p>
+                            <p className="text-sm">{meeting.location}</p>
+                             <p className="text-sm text-muted-foreground">{meeting.address}</p>
+                            {meeting.contact && <p className="text-sm mt-1">Contact: {meeting.contact}</p>}
+                            {meeting.mapLink && (
+                                 <Link href={meeting.mapLink} target="_blank" className="text-sm text-primary hover:underline flex items-center gap-1 mt-1">
+                                    <MapPin className="h-4 w-4" /> View Map
+                                 </Link>
+                            )}
+                         </div>
+                    ))}
+                </InfoCard>
+            )}
+             <Card>
+                <CardContent className="pt-6 text-sm text-muted-foreground space-y-2">
+                    <p><span className="font-semibold text-foreground">Closed Meetings</span> are for alcoholics and those who have a desire to stop drinking.</p>
+                    <p><span className="font-semibold text-foreground">Open Meetings</span> are open to anyone, alcoholic or not.</p>
+                </CardContent>
+            </Card>
+
+        </aside>
+
+        <main className="lg:col-span-2 space-y-6">
+          {meetingList.map((meeting) => (
             <Card key={meeting.id} className="hover:shadow-md transition-shadow">
               <CardHeader>
-                <div className="flex justify-between items-start">
+                <div className="flex justify-between items-start gap-4">
                   <div>
                     <CardTitle className="text-accent">{meeting.name}</CardTitle>
                     <CardDescription>{meeting.day} at {meeting.time}</CardDescription>
                   </div>
-                  <div className={`text-xs font-semibold px-2 py-1 rounded-full ${meeting.type === 'Open' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
-                    {t(meeting.type === 'Open' ? 'meetings_open' : 'meetings_closed')}
+                  <div className="flex-shrink-0 flex gap-2">
+                    <Badge variant="secondary">{meeting.language}</Badge>
+                     <Badge variant={meeting.type === 'Open' ? 'default' : 'outline'}>
+                        {t(meeting.type === 'Open' ? 'meetings_open' : 'meetings_closed')}
+                    </Badge>
                   </div>
                 </div>
               </CardHeader>
-              <CardContent>
-                <div className="flex items-center text-sm text-muted-foreground">
-                  <MapPin className="h-4 w-4 mr-2" />
+              <CardContent className="space-y-2">
+                 <div className="flex items-start text-sm">
+                  <MapPin className="h-4 w-4 mr-2 mt-1 flex-shrink-0" />
                   <div>
                     <p className="font-semibold text-foreground">{meeting.location}</p>
-                    <p>{meeting.address}</p>
+                    {meeting.address && <p className="text-muted-foreground">{meeting.address}</p>}
                   </div>
                 </div>
+                {meeting.mapLink && (
+                   <Link href={meeting.mapLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-sm text-primary hover:underline">
+                      Google Maps <ExternalLink className="ml-1 h-3 w-3" />
+                   </Link>
+                )}
+                {meeting.contact && (
+                     <div className="flex items-center text-sm pt-2">
+                        <Phone className="h-4 w-4 mr-2" />
+                        <p className="text-muted-foreground">{meeting.contact}</p>
+                    </div>
+                )}
+                {meeting.notes && <p className="text-sm text-muted-foreground pt-2">{meeting.notes}</p>}
               </CardContent>
             </Card>
           ))}
-        </div>
+          {meetingList.length === 0 && (
+             <Card>
+                <CardContent className="pt-6">
+                    <p className="text-center text-muted-foreground">No meetings found for your search query.</p>
+                </CardContent>
+             </Card>
+          )}
+        </main>
       </div>
     </div>
   );
