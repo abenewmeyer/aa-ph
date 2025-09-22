@@ -92,7 +92,7 @@ export default function Home() {
         <div className="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
           <div>
             <Image
-              src="https://placehold.co/600x400"
+              src="https://picsum.photos/seed/1/600/400"
               alt="Community Support"
               width={600}
               height={400}
@@ -108,6 +108,52 @@ export default function Home() {
           </div>
         </div>
       </section>
+      
+      <section className="w-full bg-background py-16 md:py-24">
+        <div className="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+           <div className="md:order-2">
+            <Image
+              src="https://picsum.photos/seed/2/600/400"
+              alt="Recovery Journey"
+              width={600}
+              height={400}
+              className="rounded-lg shadow-md"
+              data-ai-hint="serene path"
+            />
+          </div>
+          <div className="md:order-1">
+            <h2 className="text-3xl font-bold text-primary font-headline">{t('home_journey_title')}</h2>
+            <p className="mt-4 text-lg text-foreground/80">
+                {t('home_journey_desc')}
+            </p>
+          </div>
+        </div>
+      </section>
+      
+       <section className="w-full bg-card py-16 md:py-24">
+        <div className="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <Image
+              src="https://picsum.photos/seed/3/600/400"
+              alt="AA Literature"
+              width={600}
+              height={400}
+              className="rounded-lg shadow-md"
+              data-ai-hint="open book"
+            />
+          </div>
+          <div>
+            <h2 className="text-3xl font-bold text-primary font-headline">{t('home_literature_title')}</h2>
+            <p className="mt-4 text-lg text-foreground/80">
+                {t('home_literature_desc')}
+            </p>
+             <Button asChild size="lg" variant="link" className="px-0">
+              <Link href="/resources">{t('home_hero_cta2')}</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
     </div>
   );
 }

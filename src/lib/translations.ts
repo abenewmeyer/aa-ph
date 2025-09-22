@@ -42,6 +42,10 @@ export const translations: Translations = {
     home_contact_desc: 'Connect with us for support and information.',
     home_community_title: 'You Are Not Alone',
     home_community_desc: 'Join a global community dedicated to mutual support and recovery. Sharing your experience can be a powerful part of your own journey and an inspiration to others.',
+    home_journey_title: 'One Day at a Time',
+    home_journey_desc: 'Recovery is a journey, not a destination. Find strength in the shared experiences of others and the guiding principles of the program.',
+    home_literature_title: 'Wisdom for the Path',
+    home_literature_desc: 'Our literature provides a wealth of knowledge, experience, and hope. Explore the Big Book, pamphlets, and other writings that form the foundation of our program.',
 
     // Meeting Finder Page
     meetings_intro: 'Find a meeting near you. We have both in-person and online meetings available.',
@@ -154,6 +158,10 @@ export const translations: Translations = {
     home_contact_desc: 'Kumonekta sa amin para sa suporta at impormasyon.',
     home_community_title: 'Hindi Ka Nag-iisa',
     home_community_desc: 'Sumali sa isang pandaigdigang komunidad na nakatuon sa suporta sa isa\'t isa at pagbawi. Ang pagbabahagi ng iyong karanasan ay maaaring maging isang malakas na bahagi ng iyong sariling paglalakbay at isang inspirasyon sa iba.',
+    home_journey_title: 'Isang Araw sa Isang Oras',
+    home_journey_desc: 'Ang paggaling ay isang paglalakbay, hindi isang destinasyon. Humanap ng lakas sa mga ibinahaging karanasan ng iba at sa mga gabay na prinsipyo ng programa.',
+    home_literature_title: 'Karunungan para sa Landas',
+    home_literature_desc: 'Ang aming literatura ay nagbibigay ng yaman ng kaalaman, karanasan, at pag-asa. Galugarin ang Big Book, mga polyeto, at iba pang mga kasulatan na bumubuo sa pundasyon ng aming programa.',
 
     // Meeting Finder Page
     meetings_intro: 'Maghanap ng pulong na malapit sa iyo. Mayroon kaming mga pulong na personal at online.',
@@ -266,6 +274,10 @@ export const translations: Translations = {
     home_contact_desc: 'Pakig-kontak kanamo alang sa suporta ug impormasyon.',
     home_community_title: 'Wala Ka Nag-inusara',
     home_community_desc: 'Apil sa usa ka tibuok kalibutan nga komunidad nga gipahinungod sa usag usa nga suporta ug pagkaayo. Ang pagpaambit sa imong kasinatian mahimong usa ka gamhanan nga bahin sa imong kaugalingon nga panaw ug usa ka inspirasyon sa uban.',
+    home_journey_title: 'Usa ka Adlaw sa Matag higayon',
+    home_journey_desc: 'Ang pagkaayo usa ka panaw, dili usa ka destinasyon. Pangitaa ang kusog sa gipaambit nga mga kasinatian sa uban ug sa mga giya nga mga prinsipyo sa programa.',
+    home_literature_title: 'Kaalam alang sa Dalan',
+    home_literature_desc: 'Ang among literatura naghatag og daghang kahibalo, kasinatian, ug paglaum. Susihon ang Big Book, mga polyeto, ug uban pang mga sinulat nga nag-umol sa pundasyon sa among programa.',
 
     // Meeting Finder Page
     meetings_intro: 'Pangita og tigom duol kanimo. Aduna kami mga tigom nga personal ug online.',
