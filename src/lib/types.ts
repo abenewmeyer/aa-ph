@@ -4,8 +4,9 @@ export interface Meeting {
   day: string;
   time: string;
   location: string;
+  city: string;
   address?: string;
-  type: 'Open' | 'Closed' | 'Info' | 'Al-Anon' | 'Contact';
+  type: 'Open' | 'Closed' | 'Info' | 'Contact';
   language: string;
   mapLink?: string;
   notes?: string;
