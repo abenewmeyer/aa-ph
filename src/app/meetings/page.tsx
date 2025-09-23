@@ -7,50 +7,36 @@ import { Map, MapPin, ExternalLink, Mail, Phone, Users } from 'lucide-react';
 import { useTranslation } from '@/hooks/useTranslation';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
+import type { Meeting } from '@/lib/types';
 
-interface Meeting {
-  id: string;
-  name: string;
-  day: string;
-  time: string;
-  location: string;
-  city: string;
-  address?: string;
-  type: 'Open' | 'Closed' | 'Info' | 'Contact';
-  language: string;
-  mapLink?: string;
-  notes?: string;
-  contact?: string;
-}
-
-const newMeetings: Meeting[] = [
+const newMeetings: Omit<Meeting, 'mapLink'>[] = [
     // Redemptorist
-    { id: 'r1', name: 'Topic / Discussion', day: 'Monday', time: '7:00 PM - 8:00 PM', location: 'Redemptorist Church, The Convento conference room', city: 'Cebu City', address: 'off Juana Osmena Street – on Aboitiz Street and Queen’s Road', type: 'Closed', language: 'English', mapLink: 'https://maps.app.goo.gl/YiXEG7KDMSfRVSR66'},
-    { id: 'r2', name: '12 & 12 / Came to believe / Living sober', day: 'Thursday', time: '7:00 PM - 8:00 PM', location: 'Redemptorist Church, The Convento conference room', city: 'Cebu City', address: 'off Juana Osmena Street – on Aboitiz Street and Queen’s Road', type: 'Closed', language: 'English', mapLink: 'https://maps.app.goo.gl/YiXEG7KDMSfRVSR66'},
-    { id: 'r3', name: 'Open Meeting', day: 'Friday', time: '7:00 PM - 8:00 PM', location: 'Redemptorist Church, The Convento conference room', city: 'Cebu City', address: 'off Juana Osmena Street – on Aboitiz Street and Queen’s Road', type: 'Open', language: 'Cebuano', mapLink: 'https://maps.app.goo.gl/YiXEG7KDMSfRVSR66'},
-    { id: 'r4', name: 'Big Book Reading', day: 'Saturday', time: '7:00 PM - 8:00 PM', location: 'Redemptorist Church, The Convento conference room', city: 'Cebu City', address: 'off Juana Osmena Street – on Aboitiz Street and Queen’s Road', type: 'Open', language: 'English', mapLink: 'https://maps.app.goo.gl/YiXEG7KDMSfRVSR66'},
+    { id: 'r1', name: 'Topic / Discussion', day: 'Monday', time: '7:00 PM - 8:00 PM', location: 'Redemptorist Church, The Convento conference room', city: 'Cebu City', address: 'off Juana Osmena Street – on Aboitiz Street and Queen’s Road', type: 'Closed', language: 'English'},
+    { id: 'r2', name: '12 & 12 / Came to believe / Living sober', day: 'Thursday', time: '7:00 PM - 8:00 PM', location: 'Redemptorist Church, The Convento conference room', city: 'Cebu City', address: 'off Juana Osmena Street – on Aboitiz Street and Queen’s Road', type: 'Closed', language: 'English'},
+    { id: 'r3', name: 'Open Meeting', day: 'Friday', time: '7:00 PM - 8:00 PM', location: 'Redemptorist Church, The Convento conference room', city: 'Cebu City', address: 'off Juana Osmena Street – on Aboitiz Street and Queen’s Road', type: 'Open', language: 'Cebuano'},
+    { id: 'r4', name: 'Big Book Reading', day: 'Saturday', time: '7:00 PM - 8:00 PM', location: 'Redemptorist Church, The Convento conference room', city: 'Cebu City', address: 'off Juana Osmena Street – on Aboitiz Street and Queen’s Road', type: 'Open', language: 'English'},
     // Other Cebu
-    { id: 'c1', name: 'AA Meeting', day: 'Monday', time: '10:30 AM', location: 'Starbucks Coffee shop, SM Seaside Mall', city: 'Cebu City', type: 'Open', language: 'English', mapLink: 'https://maps.app.goo.gl/D35poHhWSVKcfKq99'},
-    { id: 'c2', name: 'As Bill Sees It', day: 'Tuesday', time: '12:00 PM', location: 'Elegant Circle Inn, 3rd Floor coffeeshop', city: 'Cebu City', address: 'Fuente Circle', type: 'Open', language: 'English', contact: 'Ted 0917 103 9800', mapLink: 'https://maps.app.goo.gl/6eeHd2v1KhLUFCNd9'},
-    { id: 'c3', name: 'AA Meeting', day: 'Tuesday', time: '6:00 PM', location: 'Coffee Bean and Tea Leaf @ Ayala Mall', city: 'Cebu City', address: 'Ground floor on the terrace area', type: 'Open', language: 'English', mapLink: 'https://maps.app.goo.gl/gw2W9WJFBDxPeU236'},
-    { id: 'c4', name: 'AA Stick Meeting', day: 'Wednesday', time: '10:30 AM', location: 'Denny\'s Restaurant, Robinson Galleria', city: 'Cebu City', address: 'First floor. Some meet at 10am for breakfast.', type: 'Open', language: 'English', mapLink: 'https://maps.app.goo.gl/XmbZ9cbgvFXSH1dUA'},
-    { id: 'c5', name: 'Step Meeting', day: 'Wednesday', time: '6:30 PM', location: 'Don Bosco Retreat House', city: 'Talisay', address: 'Lawaan, Km 11, Cebu South Road, Talisay', type: 'Open', language: 'English', mapLink: 'https://goo.gl/maps/example'}, // Placeholder map link
-    { id: 'c6', name: 'Sticking to Recovery', day: 'Thursday', time: '12:00 PM', location: 'Elegant Circle Inn, 3rd floor Coffeeshop', city: 'Cebu City', address: 'Fuente Circle', type: 'Open', language: 'English', contact: 'Bob: 0919 331 1999', mapLink: 'https://maps.app.goo.gl/6eeHd2v1KhLUFCNd9'},
-    { id: 'c7', name: 'AA Meeting', day: 'Friday', time: '10:30 AM', location: 'Don Bosco Retreat House', city: 'Talisay', address: 'Lawaan, Km 11, Cebu South Road, Talisay', type: 'Open', language: 'English', mapLink: 'https://goo.gl/maps/example'}, // Placeholder map link
-    { id: 'c8', name: 'AA Meeting', day: 'Friday', time: '6:00 PM', location: 'Coffee Bean and Tea Leaf @ Ayala Mall', city: 'Cebu City', address: 'Ground floor on the terrace area', type: 'Open', language: 'English', mapLink: 'https://maps.app.goo.gl/gw2W9WJFBDxPeU236'},
-    { id: 'c9', name: 'Pardo Smoke', day: 'Saturday', time: '09:30 AM', location: 'E. Sabellano Street, Basak Pardo', city: 'Cebu City', type: 'Open', language: 'English', contact: 'Timmy S. 0991-709-1156 or Anne M. 0932-888-6701', mapLink: 'https://maps.app.goo.gl/urGB7akzwcHgi3c79'},
+    { id: 'c1', name: 'AA Meeting', day: 'Monday', time: '10:30 AM', location: 'Starbucks Coffee shop, SM Seaside Mall', city: 'Cebu City', type: 'Open', language: 'English'},
+    { id: 'c2', name: 'As Bill Sees It', day: 'Tuesday', time: '12:00 PM', location: 'Elegant Circle Inn, 3rd Floor coffeeshop', city: 'Cebu City', address: 'Fuente Circle', type: 'Open', language: 'English', contact: 'Ted 0917 103 9800'},
+    { id: 'c3', name: 'AA Meeting', day: 'Tuesday', time: '6:00 PM', location: 'Coffee Bean and Tea Leaf @ Ayala Mall', city: 'Cebu City', address: 'Ground floor on the terrace area', type: 'Open', language: 'English'},
+    { id: 'c4', name: 'AA Stick Meeting', day: 'Wednesday', time: '10:30 AM', location: 'Denny\'s Restaurant, Robinson Galleria', city: 'Cebu City', address: 'First floor. Some meet at 10am for breakfast.', type: 'Open', language: 'English'},
+    { id: 'c5', name: 'Step Meeting', day: 'Wednesday', time: '6:30 PM', location: 'Don Bosco Retreat House', city: 'Talisay', address: 'Lawaan, Km 11, Cebu South Road, Talisay', type: 'Open', language: 'English'},
+    { id: 'c6', name: 'Sticking to Recovery', day: 'Thursday', time: '12:00 PM', location: 'Elegant Circle Inn, 3rd floor Coffeeshop', city: 'Cebu City', address: 'Fuente Circle', type: 'Open', language: 'English', contact: 'Bob: 0919 331 1999'},
+    { id: 'c7', name: 'AA Meeting', day: 'Friday', time: '10:30 AM', location: 'Don Bosco Retreat House', city: 'Talisay', address: 'Lawaan, Km 11, Cebu South Road, Talisay', type: 'Open', language: 'English'},
+    { id: 'c8', name: 'AA Meeting', day: 'Friday', time: '6:00 PM', location: 'Coffee Bean and Tea Leaf @ Ayala Mall', city: 'Cebu City', address: 'Ground floor on the terrace area', type: 'Open', language: 'English'},
+    { id: 'c9', name: 'Pardo Smoke', day: 'Saturday', time: '09:30 AM', location: 'E. Sabellano Street, Basak Pardo', city: 'Cebu City', type: 'Open', language: 'English', contact: 'Timmy S. 0991-709-1156 or Anne M. 0932-888-6701'},
     // Mandaue
-    { id: 'm1', name: 'Open Meeting', day: 'Wednesday', time: '7:00 PM', location: 'TIEZA Building, Corner Ouano Avenue, Brgy Centro, Mandaue City', city: 'Mandaue', type: 'Open', language: 'Cebuano/English', contact: 'Renan - 0929-089 9049', mapLink: 'https://maps.app.goo.gl/w9SZ19Bu2txFkPZU8'},
+    { id: 'm1', name: 'Open Meeting', day: 'Wednesday', time: '7:00 PM', location: 'TIEZA Building, Corner Ouano Avenue, Brgy Centro, Mandaue City', city: 'Mandaue', type: 'Open', language: 'Cebuano/English', contact: 'Renan - 0929-089 9049'},
     // Bantayan
-    { id: 'b1', name: 'Bantayan AA Group # 1', day: 'Tuesday & Friday', time: '1:00 PM', location: 'Parochial Hall, beside St. Peter and Paul’s Church', city: 'Bantayan', address: 'Bantayan town, upstairs', type: 'Open', language: 'English/Local', contact: 'Cherry M. (dialect) #0950-892 5832 or Bill B. (English) #0945-698 2469', mapLink: 'https://maps.app.goo.gl/w9SZ19Bu2txFkPZU8'},
+    { id: 'b1', name: 'Bantayan AA Group # 1', day: 'Tuesday & Friday', time: '1:00 PM', location: 'Parochial Hall, beside St. Peter and Paul’s Church', city: 'Bantayan', address: 'Bantayan town, upstairs', type: 'Open', language: 'English/Local', contact: 'Cherry M. (dialect) #0950-892 5832 or Bill B. (English) #0945-698 2469'},
     // New Meetings from user
-    { id: 'v1', name: 'Valencia AA Meeting', day: 'Monday', time: '10:00 AM', location: 'Naspri Bistro (Across Fire Station)', city: 'Valencia', type: 'Open', language: 'English', mapLink: 'https://goo.gl/maps/example' },
-    { id: 'd1', name: 'Balcony by the Sea AA Meeting', day: 'Tuesday', time: '10:00 AM', location: 'Bethel Guest House 5th Floor', city: 'Dumaguete City', type: 'Open', language: 'English', mapLink: 'https://goo.gl/maps/example' },
-    { id: 'v2', name: 'Valencia AA Meeting', day: 'Wednesday', time: '10:00 AM', location: 'Naspri Bistro (Across Fire Station)', city: 'Valencia', type: 'Open', language: 'English', mapLink: 'https://goo.gl/maps/example' },
-    { id: 'da1', name: 'Beach Sand AA Meeting', day: 'Thursday', time: '10:00 AM', location: 'Uzi Beach Resort', city: 'Dauin', type: 'Open', language: 'English', mapLink: 'https://goo.gl/maps/example' },
-    { id: 'd2', name: 'Balcony by the Sea AA Meeting', day: 'Friday', time: '10:00 AM', location: 'Bethel Guest House 5th Floor', city: 'Dumaguete City', type: 'Open', language: 'English', mapLink: 'https://goo.gl/maps/example' },
-    { id: 'd3', name: 'Monthly Business AA Meeting', day: 'Last Friday', time: '11:00 AM', location: 'Bethel Guest House 5th Floor', city: 'Dumaguete City', type: 'Closed', language: 'English', mapLink: 'https://goo.gl/maps/example' },
-    { id: 'da2', name: 'The Last Resort AA Meeting', day: 'Saturday', time: '10:00 AM', location: '(Across Sierra Resort) Lipayo', city: 'Dauin', type: 'Open', language: 'English', mapLink: 'https://goo.gl/maps/example' },
+    { id: 'v1', name: 'Valencia AA Meeting', day: 'Monday', time: '10:00 AM', location: 'Naspri Bistro (Across Fire Station)', city: 'Valencia', type: 'Open', language: 'English' },
+    { id: 'd1', name: 'Balcony by the Sea AA Meeting', day: 'Tuesday', time: '10:00 AM', location: 'Bethel Guest House 5th Floor', city: 'Dumaguete City', type: 'Open', language: 'English' },
+    { id: 'v2', name: 'Valencia AA Meeting', day: 'Wednesday', time: '10:00 AM', location: 'Naspri Bistro (Across Fire Station)', city: 'Valencia', type: 'Open', language: 'English' },
+    { id: 'da1', name: 'Beach Sand AA Meeting', day: 'Thursday', time: '10:00 AM', location: 'Uzi Beach Resort', city: 'Dauin', type: 'Open', language: 'English' },
+    { id: 'd2', name: 'Balcony by the Sea AA Meeting', day: 'Friday', time: '10:00 AM', location: 'Bethel Guest House 5th Floor', city: 'Dumaguete City', type: 'Open', language: 'English' },
+    { id: 'd3', name: 'Monthly Business AA Meeting', day: 'Last Friday', time: '11:00 AM', location: 'Bethel Guest House 5th Floor', city: 'Dumaguete City', type: 'Closed', language: 'English' },
+    { id: 'da2', name: 'The Last Resort AA Meeting', day: 'Saturday', time: '10:00 AM', location: '(Across Sierra Resort) Lipayo', city: 'Dauin', type: 'Open', language: 'English' },
     // Contacts
     { id: 'co1', name: 'Zoom & General Inquiries', type: 'Contact', day: 'Email', time: '', city: 'Online', location: 'aa.cebu@gmail.com', language: 'English/Visayan', notes: 'If you are interested to join our Zoom meetings, please send us an email.'},
     { id: 'co2', name: 'AA Contact', type: 'Contact', day: 'Phone', time: '', city: 'Cebu', location: 'Anne M. – 0968-419 7491', language: 'English/Visayan'},
@@ -93,6 +79,11 @@ export default function MeetingsPage() {
   const meetingList = filteredMeetings.filter(m => m.type === 'Open' || m.type === 'Closed');
   const contactList = filteredMeetings.filter(m => m.type === 'Contact');
   const zoomInfo = contactList.find(c => c.name.includes('Zoom'));
+  
+  const createMapLink = (meeting: Omit<Meeting, 'mapLink'>) => {
+    const address = [meeting.location, meeting.address, meeting.city].filter(Boolean).join(', ');
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+  };
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
@@ -117,14 +108,14 @@ export default function MeetingsPage() {
             </Card>
 
             {zoomInfo && (
-                 <InfoCard title={zoomInfo.name} icon={<Mail className="h-5 w-5 text-accent-foreground" />}>
+                 <InfoCard title={zoomInfo.name} icon={<Mail className="h-5 w-5 text-accent-foreground" />} >
                      <p className="text-sm text-muted-foreground">{zoomInfo.notes}</p>
                     <p className="font-semibold text-accent mt-2">{zoomInfo.location}</p>
                  </InfoCard>
             )}
 
             {contactList.length > 0 && (
-                 <InfoCard title="AA Contacts" icon={<Phone className="h-5 w-5 text-accent-foreground" />}>
+                 <InfoCard title="AA Contacts" icon={<Phone className="h-5 w-5 text-accent-foreground" />} >
                     <ul className="space-y-2 text-sm">
                        {contactList.filter(c => !c.name.includes('Zoom')).map(c => (
                             <li key={c.id} className="flex justify-between">
@@ -169,11 +160,9 @@ export default function MeetingsPage() {
                     {meeting.address && <p className="text-muted-foreground">{meeting.address}</p>}
                   </div>
                 </div>
-                {meeting.mapLink && (
-                   <Link href={meeting.mapLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-sm text-primary hover:underline">
-                      Google Maps <ExternalLink className="ml-1 h-3 w-3" />
-                   </Link>
-                )}
+                <Link href={createMapLink(meeting)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-sm text-primary hover:underline">
+                    Get Directions <ExternalLink className="ml-1 h-3 w-3" />
+                </Link>
                 {meeting.contact && (
                      <div className="flex items-center text-sm pt-2">
                         <Phone className="h-4 w-4 mr-2" />
