@@ -3,13 +3,14 @@
 import { useState, useEffect } from 'react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Map, MapPin, ExternalLink, Mail, Phone, Users, LocateFixed } from 'lucide-react';
+import { Map, MapPin, ExternalLink, Mail, Phone, Users, LocateFixed, CalendarClock } from 'lucide-react';
 import { useTranslation } from '@/hooks/useTranslation';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
 import type { Meeting } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
+import { Separator } from '@/components/ui/separator';
 
 const newMeetings: Omit<Meeting, 'mapLink'>[] = [
     // Redemptorist
@@ -58,6 +59,8 @@ const haversineDistance = (lat1: number, lon1: number, lat2: number, lon2: numbe
   return R * c; // Distance in km
 };
 
+type MeetingWithDistance = Omit<Meeting, 'mapLink'> & { distance?: number };
+
 const InfoCard: React.FC<{ title: string; children: React.ReactNode; icon: React.ReactNode }> = ({ title, children, icon }) => (
     <Card className="bg-secondary">
         <CardHeader>
@@ -72,35 +75,99 @@ const InfoCard: React.FC<{ title: string; children: React.ReactNode; icon: React
     </Card>
 );
 
+const MeetingList: React.FC<{ meetings: MeetingWithDistance[], title?: string }> = ({ meetings, title }) => {
+    const { t } = useTranslation();
+
+    if (meetings.length === 0) return null;
+
+    const createMapLink = (meeting: MeetingWithDistance) => {
+        if (meeting.lat && meeting.lng) {
+            return `https://www.google.com/maps/search/?api=1&query=${meeting.lat},${meeting.lng}`;
+        }
+        const address = [meeting.location, meeting.address, meeting.city].filter(Boolean).join(', ');
+        return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+    };
+
+    return (
+        <div className="space-y-6">
+            {title && (
+                 <div className="flex items-center gap-4">
+                    <CalendarClock className="h-6 w-6 text-primary" />
+                    <h2 className="text-2xl font-bold text-accent">{title}</h2>
+                 </div>
+            )}
+            {meetings.map((meeting) => (
+                <Card key={meeting.id} className="hover:shadow-md transition-shadow">
+                <CardHeader>
+                    <div className="flex justify-between items-start gap-4">
+                    <div>
+                        <CardTitle className="text-accent">{meeting.name}</CardTitle>
+                        <CardDescription>{meeting.day} at {meeting.time}</CardDescription>
+                    </div>
+                    <div className="flex-shrink-0 flex gap-2">
+                        <Badge variant="secondary">{meeting.language}</Badge>
+                        <Badge variant={meeting.type === 'Open' ? 'default' : 'outline'}>
+                            {t(meeting.type === 'Open' ? 'meetings_open' : 'meetings_closed')}
+                        </Badge>
+                    </div>
+                    </div>
+                </CardHeader>
+                <CardContent className="space-y-2">
+                    <div className="flex items-start text-sm">
+                    <MapPin className="h-4 w-4 mr-2 mt-1 flex-shrink-0" />
+                    <div>
+                        <p className="font-semibold text-foreground">{meeting.location} - {meeting.city}</p>
+                        {meeting.address && <p className="text-muted-foreground">{meeting.address}</p>}
+                         {meeting.distance !== undefined && (
+                          <p className="text-sm font-semibold text-primary">{meeting.distance.toFixed(2)} km away</p>
+                        )}
+                    </div>
+                    </div>
+                    <Link href={createMapLink(meeting)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-sm text-primary hover:underline">
+                        Get Directions <ExternalLink className="ml-1 h-3 w-3" />
+                    </Link>
+                    {meeting.contact && (
+                        <div className="flex items-center text-sm pt-2">
+                            <Phone className="h-4 w-4 mr-2" />
+                            <p className="text-muted-foreground">{meeting.contact}</p>
+                        </div>
+                    )}
+                    {meeting.notes && <p className="text-sm text-muted-foreground pt-2">{meeting.notes}</p>}
+                </CardContent>
+                </Card>
+            ))}
+        </div>
+    );
+};
+
+
 export default function MeetingsPage() {
   const { t } = useTranslation();
   const { toast } = useToast();
   const [selectedCity, setSelectedCity] = useState('all');
-  const [meetings, setMeetings] = useState(newMeetings.filter(m => m.type === 'Open' || m.type === 'Closed'));
+  const [meetings, setMeetings] = useState<MeetingWithDistance[]>(newMeetings.filter(m => m.type === 'Open' || m.type === 'Closed'));
   const [isLocating, setIsLocating] = useState(false);
+  const [meetingsToday, setMeetingsToday] = useState<MeetingWithDistance[]>([]);
+  const [otherMeetings, setOtherMeetings] = useState<MeetingWithDistance[]>([]);
+  const [showSortedByLocation, setShowSortedByLocation] = useState(false);
 
   const meetingMeetings = newMeetings.filter(m => m.type === 'Open' || m.type === 'Closed');
   
   const cities = ['all', ...Array.from(new Set(meetingMeetings.map(m => m.city)))].sort();
 
   useEffect(() => {
+    setShowSortedByLocation(false);
     const filtered = meetingMeetings.filter(meeting => {
       if (selectedCity === 'all') return true;
       return meeting.city === selectedCity;
     });
     setMeetings(filtered);
+    setMeetingsToday([]);
+    setOtherMeetings([]);
   }, [selectedCity]);
   
   const contactList = newMeetings.filter(m => m.type === 'Contact');
   const zoomInfo = contactList.find(c => c.name.includes('Zoom'));
-  
-  const createMapLink = (meeting: Omit<Meeting, 'mapLink'>) => {
-    if (meeting.lat && meeting.lng) {
-      return `https://www.google.com/maps/search/?api=1&query=${meeting.lat},${meeting.lng}`;
-    }
-    const address = [meeting.location, meeting.address, meeting.city].filter(Boolean).join(', ');
-    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
-  };
 
   const findMeetingsNearMe = () => {
     if (!navigator.geolocation) {
@@ -116,20 +183,29 @@ export default function MeetingsPage() {
     navigator.geolocation.getCurrentPosition(
       (position) => {
         const { latitude, longitude } = position.coords;
-        
-        const sortedMeetings = [...meetingMeetings]
-          .map(meeting => ({
-            ...meeting,
-            distance: meeting.lat && meeting.lng ? haversineDistance(latitude, longitude, meeting.lat, meeting.lng) : Infinity,
-          }))
+        const today = new Date().toLocaleString('en-US', { weekday: 'long' });
+
+        const meetingsWithDistance = meetingMeetings.map(meeting => ({
+          ...meeting,
+          distance: meeting.lat && meeting.lng ? haversineDistance(latitude, longitude, meeting.lat, meeting.lng) : Infinity,
+        }));
+
+        const todayMeetings = meetingsWithDistance
+          .filter(m => m.day.includes(today))
           .sort((a, b) => a.distance - b.distance);
-        
-        setMeetings(sortedMeetings);
-        setSelectedCity('all'); // Reset city filter
+
+        const otherMeetings = meetingsWithDistance
+          .filter(m => !m.day.includes(today))
+          .sort((a, b) => a.distance - b.distance);
+
+        setMeetingsToday(todayMeetings);
+        setOtherMeetings(otherMeetings);
+        setShowSortedByLocation(true);
+        setSelectedCity('all');
         setIsLocating(false);
         toast({
           title: "Location found!",
-          description: "Displaying meetings closest to you.",
+          description: "Displaying meetings closest to you, with today's meetings first.",
         });
       },
       (error) => {
@@ -216,52 +292,28 @@ export default function MeetingsPage() {
         </aside>
 
         <main className="lg:col-span-2 space-y-6">
-          {meetings.map((meeting) => (
-            <Card key={meeting.id} className="hover:shadow-md transition-shadow">
-              <CardHeader>
-                <div className="flex justify-between items-start gap-4">
-                  <div>
-                    <CardTitle className="text-accent">{meeting.name}</CardTitle>
-                    <CardDescription>{meeting.day} at {meeting.time}</CardDescription>
-                  </div>
-                  <div className="flex-shrink-0 flex gap-2">
-                    <Badge variant="secondary">{meeting.language}</Badge>
-                     <Badge variant={meeting.type === 'Open' ? 'default' : 'outline'}>
-                        {t(meeting.type === 'Open' ? 'meetings_open' : 'meetings_closed')}
-                    </Badge>
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-2">
-                 <div className="flex items-start text-sm">
-                  <MapPin className="h-4 w-4 mr-2 mt-1 flex-shrink-0" />
-                  <div>
-                    <p className="font-semibold text-foreground">{meeting.location} - {meeting.city}</p>
-                    {meeting.address && <p className="text-muted-foreground">{meeting.address}</p>}
-                  </div>
-                </div>
-                <Link href={createMapLink(meeting)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-sm text-primary hover:underline">
-                    Get Directions <ExternalLink className="ml-1 h-3 w-3" />
-                </Link>
-                {meeting.contact && (
-                     <div className="flex items-center text-sm pt-2">
-                        <Phone className="h-4 w-4 mr-2" />
-                        <p className="text-muted-foreground">{meeting.contact}</p>
-                    </div>
-                )}
-                {meeting.notes && <p className="text-sm text-muted-foreground pt-2">{meeting.notes}</p>}
-              </CardContent>
-            </Card>
-          ))}
-          {meetings.length === 0 && (
-             <Card>
-                <CardContent className="pt-6">
-                    <p className="text-center text-muted-foreground">No meetings found for the selected city.</p>
-                </CardContent>
-             </Card>
-          )}
+            {showSortedByLocation ? (
+                 <div className="space-y-8">
+                    <MeetingList meetings={meetingsToday} title="Today's Meetings Near You" />
+                    {meetingsToday.length > 0 && otherMeetings.length > 0 && <Separator />}
+                    <MeetingList meetings={otherMeetings} title={meetingsToday.length > 0 ? "Other Meetings Near You" : "Meetings Near You"}/>
+                 </div>
+            ) : (
+                <>
+                    <MeetingList meetings={meetings} />
+                    {meetings.length === 0 && (
+                        <Card>
+                            <CardContent className="pt-6">
+                                <p className="text-center text-muted-foreground">No meetings found for the selected city.</p>
+                            </CardContent>
+                        </Card>
+                    )}
+                </>
+            )}
         </main>
       </div>
     </div>
   );
 }
+
+    
