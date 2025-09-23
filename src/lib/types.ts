@@ -11,6 +11,8 @@ export interface Meeting {
   mapLink?: string;
   notes?: string;
   contact?: string;
+  lat?: number;
+  lng?: number;
 }
 
 export interface Resource {
