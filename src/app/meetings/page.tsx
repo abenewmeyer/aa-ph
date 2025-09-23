@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Map, MapPin, ExternalLink, Mail, Phone, Users } from 'lucide-react';
 import { useTranslation } from '@/hooks/useTranslation';
 import Link from 'next/link';
@@ -60,24 +60,18 @@ const InfoCard: React.FC<{ title: string; children: React.ReactNode; icon: React
 
 export default function MeetingsPage() {
   const { t } = useTranslation();
-  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCity, setSelectedCity] = useState('all');
 
-  const filteredMeetings = newMeetings.filter(meeting => {
-    const query = searchQuery.toLowerCase();
-    const searchableContent = [
-        meeting.name,
-        meeting.day,
-        meeting.location,
-        meeting.address,
-        meeting.language,
-        meeting.type,
-        meeting.city,
-    ].join(' ').toLowerCase();
-    return searchableContent.includes(query);
+  const meetingMeetings = newMeetings.filter(m => m.type === 'Open' || m.type === 'Closed');
+  
+  const cities = ['all', ...Array.from(new Set(meetingMeetings.map(m => m.city)))].sort();
+
+  const filteredMeetings = meetingMeetings.filter(meeting => {
+    if (selectedCity === 'all') return true;
+    return meeting.city === selectedCity;
   });
   
-  const meetingList = filteredMeetings.filter(m => m.type === 'Open' || m.type === 'Closed');
-  const contactList = filteredMeetings.filter(m => m.type === 'Contact');
+  const contactList = newMeetings.filter(m => m.type === 'Contact');
   const zoomInfo = contactList.find(c => c.name.includes('Zoom'));
   
   const createMapLink = (meeting: Omit<Meeting, 'mapLink'>) => {
@@ -96,14 +90,21 @@ export default function MeetingsPage() {
         <aside className="lg:col-span-1 space-y-8 lg:sticky top-20 self-start">
             <Card>
                 <CardHeader>
-                    <CardTitle>Search Meetings</CardTitle>
+                    <CardTitle>Filter by City</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <Input 
-                        placeholder="Search by name, city, day..."
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                    />
+                    <Select value={selectedCity} onValueChange={setSelectedCity}>
+                        <SelectTrigger>
+                            <SelectValue placeholder="Select a city" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            {cities.map(city => (
+                                <SelectItem key={city} value={city}>
+                                    {city === 'all' ? 'All Cities' : city}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
                 </CardContent>
             </Card>
 
@@ -136,7 +137,7 @@ export default function MeetingsPage() {
         </aside>
 
         <main className="lg:col-span-2 space-y-6">
-          {meetingList.map((meeting) => (
+          {filteredMeetings.map((meeting) => (
             <Card key={meeting.id} className="hover:shadow-md transition-shadow">
               <CardHeader>
                 <div className="flex justify-between items-start gap-4">
@@ -173,10 +174,10 @@ export default function MeetingsPage() {
               </CardContent>
             </Card>
           ))}
-          {meetingList.length === 0 && (
+          {filteredMeetings.length === 0 && (
              <Card>
                 <CardContent className="pt-6">
-                    <p className="text-center text-muted-foreground">No meetings found for your search query.</p>
+                    <p className="text-center text-muted-foreground">No meetings found for the selected city.</p>
                 </CardContent>
              </Card>
           )}
