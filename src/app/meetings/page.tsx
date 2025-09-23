@@ -43,6 +43,14 @@ const newMeetings: Meeting[] = [
     { id: 'm1', name: 'Open Meeting', day: 'Wednesday', time: '7:00 PM', location: 'TIEZA Building, Corner Ouano Avenue, Brgy Centro, Mandaue City', city: 'Mandaue', type: 'Open', language: 'Cebuano/English', contact: 'Renan - 0929-089 9049', mapLink: 'https://maps.app.goo.gl/w9SZ19Bu2txFkPZU8'},
     // Bantayan
     { id: 'b1', name: 'Bantayan AA Group # 1', day: 'Tuesday & Friday', time: '1:00 PM', location: 'Parochial Hall, beside St. Peter and Paul’s Church', city: 'Bantayan', address: 'Bantayan town, upstairs', type: 'Open', language: 'English/Local', contact: 'Cherry M. (dialect) #0950-892 5832 or Bill B. (English) #0945-698 2469', mapLink: 'https://maps.app.goo.gl/w9SZ19Bu2txFkPZU8'},
+    // New Meetings from user
+    { id: 'v1', name: 'Valencia AA Meeting', day: 'Monday', time: '10:00 AM', location: 'Naspri Bistro (Across Fire Station)', city: 'Valencia', type: 'Open', language: 'English', mapLink: 'https://goo.gl/maps/example' },
+    { id: 'd1', name: 'Balcony by the Sea AA Meeting', day: 'Tuesday', time: '10:00 AM', location: 'Bethel Guest House 5th Floor', city: 'Dumaguete City', type: 'Open', language: 'English', mapLink: 'https://goo.gl/maps/example' },
+    { id: 'v2', name: 'Valencia AA Meeting', day: 'Wednesday', time: '10:00 AM', location: 'Naspri Bistro (Across Fire Station)', city: 'Valencia', type: 'Open', language: 'English', mapLink: 'https://goo.gl/maps/example' },
+    { id: 'da1', name: 'Beach Sand AA Meeting', day: 'Thursday', time: '10:00 AM', location: 'Uzi Beach Resort', city: 'Dauin', type: 'Open', language: 'English', mapLink: 'https://goo.gl/maps/example' },
+    { id: 'd2', name: 'Balcony by the Sea AA Meeting', day: 'Friday', time: '10:00 AM', location: 'Bethel Guest House 5th Floor', city: 'Dumaguete City', type: 'Open', language: 'English', mapLink: 'https://goo.gl/maps/example' },
+    { id: 'd3', name: 'Monthly Business AA Meeting', day: 'Last Friday', time: '11:00 AM', location: 'Bethel Guest House 5th Floor', city: 'Dumaguete City', type: 'Closed', language: 'English', mapLink: 'https://goo.gl/maps/example' },
+    { id: 'da2', name: 'The Last Resort AA Meeting', day: 'Saturday', time: '10:00 AM', location: '(Across Sierra Resort) Lipayo', city: 'Dauin', type: 'Open', language: 'English', mapLink: 'https://goo.gl/maps/example' },
     // Contacts
     { id: 'co1', name: 'Zoom & General Inquiries', type: 'Contact', day: 'Email', time: '', city: 'Online', location: 'aa.cebu@gmail.com', language: 'English/Visayan', notes: 'If you are interested to join our Zoom meetings, please send us an email.'},
     { id: 'co2', name: 'AA Contact', type: 'Contact', day: 'Phone', time: '', city: 'Cebu', location: 'Anne M. – 0968-419 7491', language: 'English/Visayan'},
