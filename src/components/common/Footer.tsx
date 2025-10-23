@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -12,6 +13,7 @@ export function Footer() {
     { href: '/community', label: t('nav_community') },
     { href: '/about', label: t('nav_about') },
     { href: '/events', label: t('nav_events') },
+    { href: '/service', label: 'Service' },
     { href: '/contact', label: t('nav_contact') },
   ];
 
