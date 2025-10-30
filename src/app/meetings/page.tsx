@@ -40,6 +40,9 @@ const newMeetings: Omit<Meeting, 'mapLink'>[] = [
     { id: 'd2', name: 'Balcony by the Sea AA Meeting', day: 'Friday', time: '10:00 AM', location: 'Bethel Guest House 5th Floor', city: 'Dumaguete City', type: 'Open', language: 'English', lat: 9.3082, lng: 123.3085},
     { id: 'd3', name: 'Monthly Business AA Meeting', day: 'Last Friday', time: '11:00 AM', location: 'Bethel Guest House 5th Floor', city: 'Dumaguete City', type: 'Closed', language: 'English', lat: 9.3082, lng: 123.3085},
     { id: 'da2', name: 'The Last Resort AA Meeting', day: 'Saturday', time: '10:00 AM', location: '(Across Sierra Resort) Lipayo', city: 'Dauin', type: 'Open', language: 'English', lat: 9.2155, lng: 123.2721},
+    // New Subic/Olongapo meetings
+    { id: 's1', name: 'Sober By The Sea', day: 'Wednesday', time: '11:00 AM', location: 'Vasco’s Hotel & Restaurant', city: 'Subic Bay Freeport Zone', address: 'R74W+X7W, Argonauta Hwy, Subic Bay Freeport Zone, Bataan', type: 'Open', language: 'English', contact: 'Tim S. ‪+63 917 150 9670‬ or Richard H ‪+63 920 984 2768', lat: 14.8049, lng: 120.2958},
+    { id: 'o1', name: 'RAO Subic Bay Meeting', day: 'Friday', time: '12:00 PM', location: 'Retired Activities Office', city: 'Olongapo City', address: '34 RH 5 National Hwy, Olongapo City', type: 'Open', language: 'English', contact: 'Richard H ‪+63 920 984 2768 or Steve 0961 879 4945', lat: 14.8265, lng: 120.2858},
     // Contacts
     { id: 'co1', name: 'Zoom & General Inquiries', type: 'Contact', day: 'Email', time: '', city: 'Online', location: 'aa.cebu@gmail.com', language: 'English/Visayan', notes: 'If you are interested to join our Zoom meetings, please send us an email.'},
     { id: 'co2', name: 'AA Contact', type: 'Contact', day: 'Phone', time: '', city: 'Cebu', location: 'Anne M. – 0968-419 7491', language: 'English/Visayan'},
