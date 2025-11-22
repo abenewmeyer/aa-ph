@@ -1,11 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Calendar } from '@/components/ui/calendar';
 import { useTranslation } from '@/hooks/useTranslation';
 import { Badge } from '@/components/ui/badge';
 import { format } from 'date-fns';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import { ArrowRight, Ticket } from 'lucide-react';
 
 type Event = {
   date: Date;
@@ -34,9 +37,31 @@ export default function EventsPage() {
         <p className="mt-4 max-w-2xl mx-auto text-lg text-foreground/80">{t('events_intro')}</p>
       </div>
 
+      <Card className="mb-12 bg-secondary border-primary/50 border-2">
+        <CardHeader>
+            <div className="flex items-center gap-4">
+                <Ticket className="h-10 w-10 text-primary"/>
+                <div>
+                    <CardTitle className="text-2xl font-headline text-primary">41st AA Philippines National Convention</CardTitle>
+                    <CardDescription>Join us for a weekend of fellowship, recovery, and hope. Click below to register.</CardDescription>
+                </div>
+            </div>
+        </CardHeader>
+        <CardContent>
+             <Button asChild>
+                <Link href="/convention">
+                    Register Now <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+            </Button>
+        </CardContent>
+      </Card>
+
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-1">
           <Card>
+            <CardHeader>
+                <CardTitle className="font-headline">Event Calendar</CardTitle>
+            </CardHeader>
             <CardContent className="p-0">
                <Calendar
                 mode="single"
