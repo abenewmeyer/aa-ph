@@ -20,6 +20,9 @@ const mockEvents: Event[] = [
   { date: new Date(2024, 7, 15), title: "Speaker Meeting", description: "Join us for a special speaker meeting at the main hall." },
   { date: new Date(2024, 7, 22), title: "Anniversary Celebration", description: "Celebrating 5 years of the Sunrise Sobriety group." },
   { date: new Date(2024, 8, 1), title: "Service Workshop", description: "Learn more about service opportunities in our community." },
+  { date: new Date(2026, 1, 6), title: "Trudging the Road of Happy Destiny Convention", description: "Day 1 of the Digos City convention." },
+  { date: new Date(2026, 1, 7), title: "Trudging the Road of Happy Destiny Convention", description: "Day 2 of the Digos City convention." },
+  { date: new Date(2026, 1, 8), title: "Trudging the Road of Happy Destiny Convention", description: "Day 3 of the Digos City convention." },
 ];
 
 export default function EventsPage() {
@@ -42,8 +45,8 @@ export default function EventsPage() {
             <div className="flex items-center gap-4">
                 <Ticket className="h-10 w-10 text-primary"/>
                 <div>
-                    <CardTitle className="text-2xl font-headline text-primary">41st AA Philippines National Convention</CardTitle>
-                    <CardDescription>Join us for a weekend of fellowship, recovery, and hope. Click below to register.</CardDescription>
+                    <CardTitle className="text-2xl font-headline text-primary">Trudging the Road of Happy Destiny</CardTitle>
+                    <CardDescription>Feb 6-8, 2026 in Digos City. Join us for a weekend of fellowship, recovery, and hope. Click below to register.</CardDescription>
                 </div>
             </div>
         </CardHeader>

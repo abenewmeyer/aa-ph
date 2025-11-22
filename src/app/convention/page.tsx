@@ -1,17 +1,17 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useForm, SubmitHandler } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Separator } from '@/components/ui/separator';
-import { Printer, Mail } from 'lucide-react';
+import { Printer, Mail, Calendar, MapPin, Info, Phone, Activity } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const formSchema = z.object({
@@ -42,6 +42,10 @@ const prices = {
   banquetDinner: 1500,
 };
 
+const activities = [
+    "Literature", "Archives", "Workshops", "Alcathons", "Panels", "Al-Anon", "Sobriety Countdown", "Fellowship", "Fun!"
+];
+
 export default function ConventionRegistrationPage() {
   const [total, setTotal] = useState(0);
 
@@ -61,7 +65,7 @@ export default function ConventionRegistrationPage() {
     },
   });
 
-  const { watch, getValues } = form;
+  const { watch } = form;
 
   useEffect(() => {
     const subscription = watch((values) => {
@@ -84,7 +88,7 @@ export default function ConventionRegistrationPage() {
       <div className="max-w-4xl mx-auto">
         <Card className="print:shadow-none print:border-none">
           <CardHeader className="text-center">
-            <div className="flex justify-center items-center gap-4 mb-4">
+             <div className="flex justify-center items-center gap-4 mb-4">
                  <svg
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"
@@ -93,33 +97,70 @@ export default function ConventionRegistrationPage() {
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="h-12 w-12 text-primary print:hidden"
+                    className="h-16 w-16 text-primary print:hidden"
                     >
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                    <path d="m9.5 9 2 2.5 2.5-2.5" />
-                    <path d="m9.5 14 2.5-2.5 2.5 2.5" />
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                      <path d="M14.5 10.5 12 8l-2.5 2.5"></path><path d="M12 17v-8.5"></path>
+                      <path d="m10 14 2 2.5 2-2.5"></path>
                 </svg>
                 <div className="print-header hidden print:block text-center">
                     <h1 className="text-2xl font-bold">REGISTRATION</h1>
-                    <h2 className="text-lg font-semibold">41ST AA PHILIPPINES NATIONAL CONVENTION</h2>
+                    <h2 className="text-lg font-semibold">Trudging the Road of Happy Destiny</h2>
                 </div>
             </div>
             <CardTitle className="text-3xl font-bold tracking-tight text-primary font-headline print:hidden">
-              41st AA Philippines National Convention
+              Trudging the Road of Happy Destiny
             </CardTitle>
-            <CardDescription className="text-lg print:hidden">Registration Form</CardDescription>
+            <CardDescription className="text-lg print:hidden">
+                Join us for a weekend filled with inspiring speakers, insightful workshops, and meaningful connections.
+            </CardDescription>
+             <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-muted-foreground mt-4 text-sm">
+                <div className="flex items-center gap-2">
+                    <Calendar className="h-4 w-4" />
+                    <span>Friday, February 6 - Sunday, Feb 8, 2026</span>
+                </div>
+                <div className="flex items-center gap-2">
+                    <MapPin className="h-4 w-4" />
+                    <span>St. Benedict's Retreat House, Digos City</span>
+                </div>
+            </div>
           </CardHeader>
           <CardContent>
             <Alert className="mb-8 print:hidden">
                 <Mail className="h-4 w-4" />
                 <AlertTitle>Instructions</AlertTitle>
                 <AlertDescription>
-                    Please fill out the form below. Once complete, click the "Print / Download Form" button to save it as a PDF or print it. Then, email the completed form to <strong>41stAAphilnationalcon@gmail.com</strong>.
+                    Please fill out the form below. Once complete, click the "Print / Download Form" button to save it as a PDF or print it. For additional information contact Bong G. (09079135279) or Al D. (09662417420).
                 </AlertDescription>
             </Alert>
+            
+            <div className="grid md:grid-cols-2 gap-8 mb-8">
+                 <Card>
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2 font-headline text-xl"><Info className="h-5 w-5"/> About the Theme</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4 text-sm text-muted-foreground">
+                        <p><strong>"Trudge":</strong> This word suggests walking with purpose even when the path is challenging, slow, or exhausting. It's a determined and intentional walk forward.</p>
+                        <p><strong>"The Road":</strong> This represents the long, ongoing journey of recovery and life after addressing addiction. It is a process that continues throughout life.</p>
+                        <p><strong>"Happy Destiny":</strong> This is the envisioned outcome—a fulfilling, happy, and purposeful life. It's the goal that keeps people motivated.</p>
+                    </CardContent>
+                </Card>
+                 <Card>
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2 font-headline text-xl"><Activity className="h-5 w-5"/> Activities</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <ul className="grid grid-cols-2 gap-2 text-sm text-muted-foreground">
+                            {activities.map(act => <li key={act}>{act}</li>)}
+                        </ul>
+                    </CardContent>
+                </Card>
+            </div>
+
 
             <Form {...form}>
               <form className="space-y-8">
+                <h3 className="text-2xl font-bold font-headline text-center text-primary">Registration Form</h3>
                 <div className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <FormField control={form.control} name="firstName" render={({ field }) => ( <FormItem><FormLabel>First Name</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem> )} />
@@ -177,7 +218,7 @@ export default function ConventionRegistrationPage() {
                         render={({ field }) => (
                             <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
                                 <div className="space-y-0.5">
-                                    <FormLabel className="text-base">Registration (Accommodation & Meals)</FormLabel>
+                                    <FormLabel className="text-base">Early Registration (Includes Twin Sharing Room/Meals)</FormLabel>
                                 </div>
                                 <div className="flex items-center gap-4">
                                     <span className="font-semibold">₱{prices.registration.toLocaleString()}</span>
@@ -207,7 +248,7 @@ export default function ConventionRegistrationPage() {
                         render={({ field }) => (
                             <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
                                 <div className="space-y-0.5">
-                                    <FormLabel className="text-base">Banquet Dinner (Fri-Sat)</FormLabel>
+                                    <FormLabel className="text-base">Banquet Dinner</FormLabel>
                                 </div>
                                 <div className="flex items-center gap-4">
                                     <span className="font-semibold">₱{prices.banquetDinner.toLocaleString()}</span>
