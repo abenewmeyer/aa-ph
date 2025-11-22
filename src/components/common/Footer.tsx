@@ -9,6 +9,7 @@ export function Footer() {
 
   const navLinks = [
     { href: '/meetings', label: t('nav_meetings') },
+    { href: '/convention', label: 'Convention' },
     { href: '/resources', label: t('nav_literature') },
     { href: '/community', label: t('nav_community') },
     { href: '/about', label: t('nav_about') },
@@ -18,7 +19,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-card border-t">
+    <footer className="bg-card border-t print:hidden">
       <div className="container mx-auto px-4 py-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>

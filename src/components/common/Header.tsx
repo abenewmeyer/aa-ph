@@ -16,6 +16,7 @@ export function Header() {
 
   const navLinks = [
     { href: '/meetings', label: t('nav_meetings') },
+    { href: '/convention', label: 'Convention' },
     { href: '/resources', label: t('nav_literature') },
     { href: '/community', label: t('nav_community') },
     { href: '/about', label: t('nav_about') },
@@ -25,7 +26,7 @@ export function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 print:hidden">
       <div className="container flex h-16 items-center">
         <Link href="/" className="mr-6 flex items-center space-x-2">
            <svg
