@@ -32,6 +32,7 @@ const newMeetings: Omit<Meeting, 'mapLink'>[] = [
     { id: 'm1', name: 'Open Meeting', day: 'Wednesday', time: '7:00 PM', location: 'TIEZA Building, Corner Ouano Avenue, Brgy Centro, Mandaue City', city: 'Mandaue', type: 'Open', language: 'Cebuano/English', contact: 'Renan - 0929-089 9049', lat: 10.3300, lng: 123.9317},
     // Bantayan
     { id: 'b1', name: 'Bantayan AA Group # 1', day: 'Tuesday & Friday', time: '1:00 PM', location: 'Parochial Hall, beside St. Peter and Paul’s Church', city: 'Bantayan', address: 'Bantayan town, upstairs', type: 'Open', language: 'English/Local', contact: 'Cherry M. (dialect) #0950-892 5832 or Bill B. (English) #0945-698 2469', lat: 11.1654, lng: 123.7226},
+    { id: 'b2', name: 'Spiritual Awakening Bantayan', day: 'Monday, Wednesday & Saturday', time: '8:00 AM', location: 'On the beach in front of Jellys Resort', city: 'Bantayan', type: 'Open', language: 'English', notes: 'Literature discussion meeting. We read from the Big Book, As Bill Sees It, 12 & 12, Living Sober, and Came to Believe.', contact: 'Morgan: 1 808 909 6395 or +63 917 190 7686', lat: 11.1444, lng: 123.8055},
     // New Meetings from user
     { id: 'v1', name: 'Valencia AA Meeting', day: 'Monday', time: '10:00 AM', location: 'Naspri Bistro (Across Fire Station)', city: 'Valencia', type: 'Open', language: 'English', lat: 9.2560, lng: 123.2505},
     { id: 'd1', name: 'Balcony by the Sea AA Meeting', day: 'Tuesday', time: '10:00 AM', location: 'Bethel Guest House 5th Floor', city: 'Dumaguete City', type: 'Open', language: 'English', lat: 9.3082, lng: 123.3085},
@@ -321,5 +322,3 @@ export default function MeetingsPage() {
     </div>
   );
 }
-
-    
