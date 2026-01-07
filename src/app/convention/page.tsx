@@ -130,7 +130,7 @@ export default function ConventionRegistrationPage() {
                 <Mail className="h-4 w-4" />
                 <AlertTitle>Instructions</AlertTitle>
                 <AlertDescription>
-                    Please fill out the form below. Once complete, click the "Print / Download Form" button to save it as a PDF or print it. For additional information contact Bong G. (09079135279) or Al D. (09662417420).
+                    Please fill out the form below. Once complete, click the "Print / Download Form" button to save it as a PDF or print it. For additional information contact +63 960 573 2219 or aaphilippinesgso@gmail.com.
                 </AlertDescription>
             </Alert>
             

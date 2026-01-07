@@ -89,10 +89,10 @@ export const translations: Translations = {
     contact_intro: 'We are here to help. Reach out through any of the channels below.',
     contact_hotline_title: '24/7 Support Hotline',
     contact_hotline_desc: 'For immediate support, please call our hotline. Confidential and always available.',
-    contact_hotline_number: '(1-800) 555-SOBER',
+    contact_hotline_number: '+63 960 573 2219',
     contact_email_title: 'General Inquiries',
     contact_email_desc: 'For non-urgent questions or information, you can email us.',
-    contact_email_address: 'support@aaintheph.example.com',
+    contact_email_address: 'aaphilippinesgso@gmail.com',
     
     // Community Page
     community_title: 'Community Hub',
@@ -205,10 +205,10 @@ export const translations: Translations = {
     contact_intro: 'Narito kami upang tumulong. Makipag-ugnayan sa pamamagitan ng alinman sa mga channel sa ibaba.',
     contact_hotline_title: '24/7 Suporta sa Hotline',
     contact_hotline_desc: 'Para sa agarang suporta, mangyaring tawagan ang aming hotline. Kumpidensyal at laging magagamit.',
-    contact_hotline_number: '(1-800) 555-SOBER',
+    contact_hotline_number: '+63 960 573 2219',
     contact_email_title: 'Pangkalahatang Katanungan',
     contact_email_desc: 'Para sa mga hindi-agarang tanong o impormasyon, maaari kang mag-email sa amin.',
-    contact_email_address: 'support@aaintheph.example.com',
+    contact_email_address: 'aaphilippinesgso@gmail.com',
     
     // Community Page
     community_title: 'Sentro ng Komunidad',
@@ -321,10 +321,10 @@ export const translations: Translations = {
     contact_intro: 'Ania kami aron motabang. Pakig-kontak pinaagi sa bisan unsang mga channel sa ubos.',
     contact_hotline_title: '24/7 Suporta sa Hotline',
     contact_hotline_desc: 'Alang sa hinanaling suporta, palihug tawagi ang among hotline. Kompidensyal ug kanunay anaa.',
-    contact_hotline_number: '(1-800) 555-SOBER',
+    contact_hotline_number: '+63 960 573 2219',
     contact_email_title: 'Kinatibuk-ang mga Pangutana',
     contact_email_desc: 'Alang sa dili-dinalian nga mga pangutana o impormasyon, mahimo ka mag-email kanamo.',
-    contact_email_address: 'support@aaintheph.example.com',
+    contact_email_address: 'aaphilippinesgso@gmail.com',
 
     // Community Page
     community_title: 'Sentro sa Komunidad',
