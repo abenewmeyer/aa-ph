@@ -8,7 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { format } from 'date-fns';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { ArrowRight, Ticket } from 'lucide-react';
+import { ArrowRight, Ticket, CalendarDays } from 'lucide-react';
 
 type Event = {
   date: Date;
@@ -23,6 +23,9 @@ const mockEvents: Event[] = [
   { date: new Date(2026, 1, 6), title: "Trudging the Road of Happy Destiny Convention", description: "Day 1 of the Digos City convention." },
   { date: new Date(2026, 1, 7), title: "Trudging the Road of Happy Destiny Convention", description: "Day 2 of the Digos City convention." },
   { date: new Date(2026, 1, 8), title: "Trudging the Road of Happy Destiny Convention", description: "Day 3 of the Digos City convention." },
+  { date: new Date(2027, 1, 5), title: "42nd AA Philippines National Convention", description: "Day 1 of the Dumaguete convention." },
+  { date: new Date(2027, 1, 6), title: "42nd AA Philippines National Convention", description: "Day 2 of the Dumaguete convention." },
+  { date: new Date(2027, 1, 7), title: "42nd AA Philippines National Convention", description: "Day 3 of the Dumaguete convention." },
 ];
 
 export default function EventsPage() {
@@ -39,6 +42,21 @@ export default function EventsPage() {
         <h1 className="text-4xl font-bold tracking-tight text-primary font-headline">{t('nav_events')}</h1>
         <p className="mt-4 max-w-2xl mx-auto text-lg text-foreground/80">{t('events_intro')}</p>
       </div>
+      
+      <Card className="mb-12 bg-secondary border-primary/50 border-2">
+        <CardHeader>
+            <div className="flex items-center gap-4">
+                <CalendarDays className="h-10 w-10 text-primary"/>
+                <div>
+                    <CardTitle className="text-2xl font-headline text-primary">42nd AA Philippines National Convention</CardTitle>
+                    <CardDescription>February 5-7, 2027 in Dumaguete.</CardDescription>
+                </div>
+            </div>
+        </CardHeader>
+        <CardContent>
+            <p className="text-muted-foreground">More information to follow as it is received.</p>
+        </CardContent>
+      </Card>
 
       <Card className="mb-12 bg-secondary border-primary/50 border-2">
         <CardHeader>
