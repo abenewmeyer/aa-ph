@@ -8,7 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { format } from 'date-fns';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { ArrowRight, Ticket, CalendarDays } from 'lucide-react';
+import { ArrowRight, Ticket, CalendarDays, CalendarPlus } from 'lucide-react';
 
 type Event = {
   date: Date;
@@ -36,6 +36,22 @@ export default function EventsPage() {
   
   const eventDays = mockEvents.map(event => event.date);
 
+  const convention2027 = {
+    title: "42nd AA Philippines National Convention",
+    start: new Date('2027-02-05').toISOString(),
+    end: new Date('2027-02-08').toISOString(),
+    description: "More information to follow as it is received.",
+    location: "Dumaguete"
+  };
+
+  const convention2026 = {
+    title: "Trudging the Road of Happy Destiny",
+    start: new Date('2026-02-06').toISOString(),
+    end: new Date('2026-02-09').toISOString(),
+    description: "Join us for a weekend of fellowship, recovery, and hope.",
+    location: "St. Benedict's Retreat House, Digos City"
+  };
+
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
       <div className="text-center mb-12">
@@ -48,13 +64,21 @@ export default function EventsPage() {
             <div className="flex items-center gap-4">
                 <CalendarDays className="h-10 w-10 text-primary"/>
                 <div>
-                    <CardTitle className="text-2xl font-headline text-primary">42nd AA Philippines National Convention</CardTitle>
-                    <CardDescription>February 5-7, 2027 in Dumaguete.</CardDescription>
+                    <CardTitle className="text-2xl font-headline text-primary">{convention2027.title}</CardTitle>
+                    <CardDescription>February 5-7, 2027 in {convention2027.location}.</CardDescription>
                 </div>
             </div>
         </CardHeader>
         <CardContent>
-            <p className="text-muted-foreground">More information to follow as it is received.</p>
+             <div className="flex flex-wrap gap-4 items-center">
+                <p className="text-muted-foreground flex-grow">{convention2027.description}</p>
+                 <Button asChild variant="outline">
+                    <Link href={`/api/calendar?title=${encodeURIComponent(convention2027.title)}&start=${convention2027.start}&end=${convention2027.end}&description=${encodeURIComponent(convention2027.description)}&location=${encodeURIComponent(convention2027.location)}`} target="_blank">
+                        <CalendarPlus className="mr-2 h-4 w-4" />
+                        Add to Calendar
+                    </Link>
+                </Button>
+            </div>
         </CardContent>
       </Card>
 
@@ -63,17 +87,25 @@ export default function EventsPage() {
             <div className="flex items-center gap-4">
                 <Ticket className="h-10 w-10 text-primary"/>
                 <div>
-                    <CardTitle className="text-2xl font-headline text-primary">Trudging the Road of Happy Destiny</CardTitle>
+                    <CardTitle className="text-2xl font-headline text-primary">{convention2026.title}</CardTitle>
                     <CardDescription>Feb 6-8, 2026 in Digos City. Join us for a weekend of fellowship, recovery, and hope. Click below to register.</CardDescription>
                 </div>
             </div>
         </CardHeader>
         <CardContent>
-             <Button asChild>
-                <Link href="/convention">
-                    Register Now <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-            </Button>
+             <div className="flex flex-wrap gap-4 items-center">
+                <Button asChild>
+                    <Link href="/convention">
+                        Register Now <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                </Button>
+                <Button asChild variant="outline">
+                    <Link href={`/api/calendar?title=${encodeURIComponent(convention2026.title)}&start=${convention2026.start}&end=${convention2026.end}&description=${encodeURIComponent(convention2026.description)}&location=${encodeURIComponent(convention2026.location)}`} target="_blank">
+                        <CalendarPlus className="mr-2 h-4 w-4" />
+                        Add to Calendar
+                    </Link>
+                </Button>
+            </div>
         </CardContent>
       </Card>
 
