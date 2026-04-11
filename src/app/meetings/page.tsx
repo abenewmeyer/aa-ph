@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Map, MapPin, ExternalLink, Mail, Phone, Users, LocateFixed, CalendarClock } from 'lucide-react';
@@ -55,8 +55,12 @@ const newMeetings: Omit<Meeting, 'mapLink'>[] = [
     { id: 'co4', name: 'AA Contact', type: 'Contact', day: 'Phone', time: '', city: 'Cebu', location: 'Mo – 0922-631 6914', language: 'English'},
 ];
 
+// Calculate these once outside the component to prevent loops
+const meetingOnlyList = newMeetings.filter(m => m.type === 'Open' || m.type === 'Closed');
+const cityList = ['all', ...Array.from(new Set(meetingOnlyList.map(m => m.city)))].sort();
+
 const haversineDistance = (lat1: number, lon1: number, lat2: number, lon2: number) => {
-  const R = 6371; // Radius of the Earth in km
+  const R = 6371;
   const dLat = (lat2 - lat1) * (Math.PI / 180);
   const dLon = (lon2 - lon1) * (Math.PI / 180);
   const a =
@@ -64,7 +68,7 @@ const haversineDistance = (lat1: number, lon1: number, lat2: number, lon2: numbe
     Math.cos(lat1 * (Math.PI / 180)) * Math.cos(lat2 * (Math.PI / 180)) *
     Math.sin(dLon / 2) * Math.sin(dLon / 2);
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  return R * c; // Distance in km
+  return R * c;
 };
 
 type MeetingWithDistance = Omit<Meeting, 'mapLink'> & { distance?: number };
@@ -90,10 +94,10 @@ const MeetingList: React.FC<{ meetings: MeetingWithDistance[], title?: string }>
 
     const createMapLink = (meeting: MeetingWithDistance) => {
         if (meeting.lat && meeting.lng) {
-            return `https://www.google.com/maps/search/?api=1&query=${meeting.lat},${meeting.lng}`;
+            return `https://www.google.com/maps?q=${meeting.lat},${meeting.lng}`;
         }
         const address = [meeting.location, meeting.address, meeting.city].filter(Boolean).join(', ');
-        return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+        return `https://www.google.com/maps?q=${encodeURIComponent(address)}`;
     };
 
     return (
@@ -126,16 +130,14 @@ const MeetingList: React.FC<{ meetings: MeetingWithDistance[], title?: string }>
                     <div>
                         <p className="font-semibold text-foreground">{meeting.location} - {meeting.city}</p>
                         {meeting.address && <p className="text-muted-foreground">{meeting.address}</p>}
-                         {meeting.distance !== undefined && (
+                         {meeting.distance !== undefined && meeting.distance !== Infinity && (
                           <p className="text-sm font-semibold text-primary">{meeting.distance.toFixed(2)} km away</p>
                         )}
                     </div>
                     </div>
-                    {(meeting.lat && meeting.lng) && (
-                        <Link href={createMapLink(meeting)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-sm text-primary hover:underline">
-                            Get Directions <ExternalLink className="ml-1 h-3 w-3" />
-                        </Link>
-                    )}
+                    <Link href={createMapLink(meeting)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-sm text-primary hover:underline">
+                        Get Directions <ExternalLink className="ml-1 h-3 w-3" />
+                    </Link>
                     {meeting.contact && (
                         <div className="flex items-center text-sm pt-2">
                             <Phone className="h-4 w-4 mr-2" />
@@ -155,26 +157,22 @@ export default function MeetingsPage() {
   const { t } = useTranslation();
   const { toast } = useToast();
   const [selectedCity, setSelectedCity] = useState('all');
-  const [meetings, setMeetings] = useState<MeetingWithDistance[]>(newMeetings.filter(m => m.type === 'Open' || m.type === 'Closed'));
+  const [displayedMeetings, setDisplayedMeetings] = useState<MeetingWithDistance[]>(meetingOnlyList);
   const [isLocating, setIsLocating] = useState(false);
   const [meetingsToday, setMeetingsToday] = useState<MeetingWithDistance[]>([]);
   const [otherMeetings, setOtherMeetings] = useState<MeetingWithDistance[]>([]);
   const [showSortedByLocation, setShowSortedByLocation] = useState(false);
 
-  const meetingMeetings = newMeetings.filter(m => m.type === 'Open' || m.type === 'Closed');
-  
-  const cities = ['all', ...Array.from(new Set(meetingMeetings.map(m => m.city)))].sort();
-
+  // UseEffect for Filtering by City
   useEffect(() => {
-    setShowSortedByLocation(false);
-    const filtered = meetingMeetings.filter(meeting => {
-      if (selectedCity === 'all') return true;
-      return meeting.city === selectedCity;
-    });
-    setMeetings(filtered);
-    setMeetingsToday([]);
-    setOtherMeetings([]);
-  }, [selectedCity, meetingMeetings]);
+    if (!showSortedByLocation) {
+        const filtered = meetingOnlyList.filter(meeting => {
+            if (selectedCity === 'all') return true;
+            return meeting.city === selectedCity;
+        });
+        setDisplayedMeetings(filtered);
+    }
+  }, [selectedCity, showSortedByLocation]);
   
   const contactList = newMeetings.filter(m => m.type === 'Contact');
   const zoomInfo = contactList.find(c => c.name.includes('Zoom'));
@@ -195,27 +193,27 @@ export default function MeetingsPage() {
         const { latitude, longitude } = position.coords;
         const today = new Date().toLocaleString('en-US', { weekday: 'long' });
 
-        const meetingsWithDistance = meetingMeetings.map(meeting => ({
+        const meetingsWithDistance = meetingOnlyList.map(meeting => ({
           ...meeting,
           distance: meeting.lat && meeting.lng ? haversineDistance(latitude, longitude, meeting.lat, meeting.lng) : Infinity,
         }));
 
-        const todayMeetings = meetingsWithDistance
+        const todayResults = meetingsWithDistance
           .filter(m => m.day.includes(today))
-          .sort((a, b) => a.distance - b.distance);
+          .sort((a, b) => (a.distance || 0) - (b.distance || 0));
 
-        const otherMeetings = meetingsWithDistance
+        const otherResults = meetingsWithDistance
           .filter(m => !m.day.includes(today))
-          .sort((a, b) => a.distance - b.distance);
+          .sort((a, b) => (a.distance || 0) - (b.distance || 0));
 
-        setMeetingsToday(todayMeetings);
-        setOtherMeetings(otherMeetings);
+        setMeetingsToday(todayResults);
+        setOtherMeetings(otherResults);
         setShowSortedByLocation(true);
         setSelectedCity('all');
         setIsLocating(false);
         toast({
           title: "Location found!",
-          description: "Displaying meetings closest to you, with today's meetings first.",
+          description: "Displaying meetings closest to you.",
         });
       },
       (error) => {
@@ -223,9 +221,8 @@ export default function MeetingsPage() {
         toast({
           variant: "destructive",
           title: "Location access denied",
-          description: "Please enable location services in your browser settings to use this feature.",
+          description: "Please enable location services in your browser settings.",
         });
-        console.error(error);
       }
     );
   };
@@ -253,17 +250,18 @@ export default function MeetingsPage() {
                         <span className="w-full border-t" />
                       </div>
                       <div className="relative flex justify-center text-xs uppercase">
-                        <span className="bg-card px-2 text-muted-foreground">
-                          Or
-                        </span>
+                        <span className="bg-card px-2 text-muted-foreground">Or</span>
                       </div>
                     </div>
-                    <Select value={selectedCity} onValueChange={setSelectedCity}>
+                    <Select value={selectedCity} onValueChange={(val) => {
+                        setShowSortedByLocation(false);
+                        setSelectedCity(val);
+                    }}>
                         <SelectTrigger>
                             <SelectValue placeholder="Select a city" />
                         </SelectTrigger>
                         <SelectContent>
-                            {cities.map(city => (
+                            {cityList.map(city => (
                                 <SelectItem key={city} value={city}>
                                     {city === 'all' ? 'All Cities' : city}
                                 </SelectItem>
@@ -310,8 +308,8 @@ export default function MeetingsPage() {
                  </div>
             ) : (
                 <>
-                    <MeetingList meetings={meetings} />
-                    {meetings.length === 0 && (
+                    <MeetingList meetings={displayedMeetings} />
+                    {displayedMeetings.length === 0 && (
                         <Card>
                             <CardContent className="pt-6">
                                 <p className="text-center text-muted-foreground">No meetings found for the selected city.</p>
